@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Nexusedia icon</title>
+  <defs>
+    <linearGradient id="nexus-gradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0F766E"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <rect x="10" y="10" width="11" height="44" rx="3" fill="#1D4ED8"/>
+  <polygon points="21,10 32,10 43,54 32,54" fill="url(#nexus-gradient)"/>
+  <rect x="43" y="10" width="11" height="44" rx="3" fill="#0F172A"/>
+  <circle cx="32" cy="32" r="4" fill="#FFFFFF"/>
+</svg>

@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+---
+
+<BaseLayout title="Contact" description="Contact Nexusedia.">
+  <Section>
+    <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
+    <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">Contact</h1>
+    <p class="mt-4 max-w-2xl text-base leading-7 text-ink-secondary">A free contact method will be added before launch. No paid service is used.</p>
+  </Section>
+</Section>
+</BaseLayout>

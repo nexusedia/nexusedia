@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+---
+
+<BaseLayout title="All Tools" description="Browse Nexusedia online tools by category.">
+  <Section>
+    <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'All Tools' }]} />
+    <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">All Tools</h1>
+    <p class="mt-4 max-w-2xl text-base leading-7 text-ink-secondary">The full tool directory arrives in the next step. Tools will be marked Available only when they really work.</p>
+  </Section>
+</BaseLayout>

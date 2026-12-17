@@ -1,0 +1,119 @@
+---
+import Container from './Container.astro';
+import Logo from './Logo.astro';
+import ThemeSwitcher from './ThemeSwitcher.astro';
+import { mainNav } from '../../config/site';
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-40 border-b border-line bg-background/85 backdrop-blur">
+  <Container class="flex min-h-16 items-center gap-3 py-2">
+    <Logo class="shrink-0" />
+
+    <nav class="ml-4 hidden items-center gap-1 lg:flex" aria-label="Main navigation">
+      {
+        mainNav.map((item) => (
+          <a
+            href={item.href}
+            aria-current={currentPath === item.href ? 'page' : undefined}
+            class:list={[
+              'inline-flex min-h-11 items-center rounded-button px-3 text-sm font-medium transition hover:bg-surface-muted hover:text-ink',
+              currentPath === item.href ? 'text-primary' : 'text-ink-secondary',
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="ml-auto flex items-center gap-2">
+      {/* Empty status slot. The real live status arrives in Prompt 5. */}
+      <div data-status-slot aria-hidden="true"></div>
+
+      <a
+        href="/tools/"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-button border border-line bg-surface text-ink-secondary shadow-sm transition hover:text-ink"
+        aria-label="Search tools"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+      </a>
+
+      <ThemeSwitcher />
+
+      <button
+        type="button"
+        data-menu-button
+        class="inline-flex h-11 w-11 items-center justify-center rounded-button border border-line bg-surface text-ink-secondary shadow-sm transition hover:text-ink lg:hidden"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </Container>
+
+  <div id="mobile-menu" data-mobile-menu hidden class="border-t border-line bg-background lg:hidden">
+    <Container class="py-3">
+      <nav aria-label="Mobile navigation">
+        <ul class="grid gap-1">
+          {
+            mainNav.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={currentPath === item.href ? 'page' : undefined}
+                  class:list={[
+                    'flex min-h-11 items-center rounded-button px-3 text-base font-medium transition hover:bg-surface-muted hover:text-ink',
+                    currentPath === item.href ? 'text-primary' : 'text-ink-secondary',
+                  ]}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </Container>
+  </div>
+</header>
+
+<script>
+  const menuButton = document.querySelector<HTMLButtonElement>('[data-menu-button]');
+  const mobileMenu = document.querySelector<HTMLElement>('[data-mobile-menu]');
+
+  function setMenu(open: boolean) {
+    if (!menuButton || !mobileMenu) return;
+    mobileMenu.hidden = !open;
+    menuButton.setAttribute('aria-expanded', String(open));
+    menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (open) {
+      mobileMenu.querySelector<HTMLAnchorElement>('a')?.focus();
+    }
+  }
+
+  menuButton?.addEventListener('click', () => {
+    setMenu(mobileMenu?.hidden ?? false);
+  });
+
+  mobileMenu?.addEventListener('click', (event) => {
+    if ((event.target as HTMLElement).closest('a')) {
+      setMenu(false);
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && mobileMenu && !mobileMenu.hidden) {
+      setMenu(false);
+      menuButton?.focus();
+    }
+  });
+</script>

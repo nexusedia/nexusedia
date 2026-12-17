@@ -1,0 +1,17 @@
+---
+import Container from './Container.astro';
+
+interface Props {
+  class?: string;
+  containerClass?: string;
+  ariaLabelledby?: string;
+}
+
+const { class: className = '', containerClass = '', ariaLabelledby } = Astro.props;
+---
+
+<section class:list={['py-12 sm:py-16 lg:py-20', className]} aria-labelledby={ariaLabelledby}>
+  <Container class={containerClass}>
+    <slot />
+  </Container>
+</section>

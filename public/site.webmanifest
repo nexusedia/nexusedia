@@ -1,0 +1,23 @@
+{
+  "background_color": "#0B1220",
+  "description": "All Your Files. All Your Tools. One Place.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "any",
+      "src": "/favicon.svg",
+      "type": "image/svg+xml"
+    },
+    {
+      "purpose": "any",
+      "sizes": "any",
+      "src": "/logo/nexusedia-icon.svg",
+      "type": "image/svg+xml"
+    }
+  ],
+  "name": "Nexusedia",
+  "short_name": "Nexusedia",
+  "start_url": "/",
+  "theme_color": "#0B1220"
+}

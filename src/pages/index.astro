@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+---
+
+<BaseLayout title="Nexusedia" description="Free online tools with real processing. All Your Files. All Your Tools. One Place.">
+  <Section>
+    <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Nexusedia' }]} />
+    <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">All Your Files. All Your Tools. One Place.</h1>
+    <p class="mt-4 max-w-2xl text-base leading-7 text-ink-secondary">Nexusedia is being built step by step. The full homepage, tool directory, and search arrive in the next step. No tool is presented as working until it really works.</p>
+  </Section>
+</BaseLayout>

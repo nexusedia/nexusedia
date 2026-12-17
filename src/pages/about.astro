@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+---
+
+<BaseLayout title="About" description="About Nexusedia, a free online tools website.">
+  <Section>
+    <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'About' }]} />
+    <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">About Nexusedia</h1>
+    <p class="mt-4 max-w-2xl text-base leading-7 text-ink-secondary">Nexusedia is a free, professional online tools website for a global audience. Every tool is built with free, open-source libraries and real processing. This page will be completed before launch.</p>
+  </Section>
+</BaseLayout>

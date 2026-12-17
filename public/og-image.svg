@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title">
+  <title id="title">Nexusedia — All Your Files. All Your Tools. One Place.</title>
+  <defs>
+    <linearGradient id="nexus-gradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2DD4BF"/>
+      <stop offset="1" stop-color="#60A5FA"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.25" cy="0.2" r="0.9">
+      <stop offset="0" stop-color="#1D4ED8" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#0B1220"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <g transform="translate(110 165) scale(4.2)">
+    <rect x="10" y="10" width="11" height="44" rx="3" fill="#60A5FA"/>
+    <polygon points="21,10 32,10 43,54 32,54" fill="url(#nexus-gradient)"/>
+    <rect x="43" y="10" width="11" height="44" rx="3" fill="#FFFFFF"/>
+    <circle cx="32" cy="32" r="4" fill="#0B1220"/>
+  </g>
+  <text x="430" y="300" font-family="Inter, Arial, Helvetica, sans-serif" font-size="92" font-weight="800" letter-spacing="-1" fill="#FFFFFF">Nexus<tspan fill="#93C5FD">edia</tspan></text>
+  <text x="434" y="365" font-family="Inter, Arial, Helvetica, sans-serif" font-size="34" font-weight="500" fill="#94A3B8">All Your Files. All Your Tools. One Place.</text>
+</svg>

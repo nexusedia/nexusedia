@@ -30,7 +30,7 @@ APIs, no paid APIs, no API keys, and no fake results.
 
 ```text
 config/            Site configuration and featured tools
-docs/              Brand guidelines and the official tool catalog
+docs/              Brand and design spec, design rules, tool catalog
 public/            Logo files, favicon, web manifest
 scripts/           Registry generator and validation scripts
 src/components/    Reusable UI components
@@ -39,39 +39,3 @@ src/pages/         Routes (home, tools, categories, info pages)
 src/registry/      One registry file per tool, plus categories and index
 src/styles/        Global CSS and theme design tokens
 src/tools/         Tool logic and UI, grouped by category
-```
-
-## Tool catalog
-
-The only approved tool list is [docs/tool-catalog.md](docs/tool-catalog.md):
-175 tools in 11 categories. Registry files are generated from it:
-
-```powershell
-node scripts/generate-registry.mjs
-npm run check:registry
-```
-
-## Adding a tool
-
-1. Create one registry file in `src/registry/tools/<category>/<slug>.ts`.
-2. Add it to `src/registry/index.ts`.
-3. Create the tool logic in `src/tools/<category>/<slug>/`.
-4. Mark it Available only when it really works.
-
-## Brand
-
-Logo files live in `public/logo/`. Colors, typography, design tokens, and
-usage rules are documented in
-[docs/brand-guidelines.md](docs/brand-guidelines.md).
-
-## Status
-
-Nexusedia is in active development. The brand, design system, project
-foundation, and the 175-tool registry are complete. Tool pages are being
-built step by step.
-
-## License
-
-The Nexusedia name, logo, and website content belong to the project owner.
-Third-party open-source libraries remain under their own licenses, which
-are checked before use.

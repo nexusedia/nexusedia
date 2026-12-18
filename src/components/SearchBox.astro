@@ -1,0 +1,122 @@
+---
+import { tools } from '../registry/index';
+
+interface Props {
+  id?: string;
+  placeholder?: string;
+}
+
+const { id = 'tool-search', placeholder = 'Search 175 tools...' } = Astro.props;
+const searchData = tools.map((tool) => ({
+  id: tool.id,
+  number: tool.number,
+  name: tool.name,
+  category: tool.category,
+  status: tool.status,
+  text: `${tool.name} ${tool.keywords.join(' ')} ${tool.shortDescription}`.toLowerCase(),
+}));
+---
+
+<div class="relative" data-search-box>
+  <label class="sr-only" for={id}>Search tools</label>
+  <input
+    id={id}
+    type="search"
+    role="combobox"
+    aria-expanded="false"
+    aria-controls={`${id}-listbox`}
+    aria-autocomplete="list"
+    autocomplete="off"
+    placeholder={placeholder}
+    class="min-h-14 w-full rounded-panel border border-line bg-surface px-5 text-base text-ink shadow-card placeholder:text-ink-muted"
+    data-search-input
+  />
+  <ul
+    id={`${id}-listbox`}
+    role="listbox"
+    hidden
+    class="absolute inset-x-0 top-full z-40 mt-2 max-h-80 overflow-auto rounded-card border border-line bg-surface p-2 shadow-panel"
+    data-search-list
+  >
+  </ul>
+  <script type="application/json" data-search-data set:html={JSON.stringify(searchData)} />
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-search-box]').forEach((box) => {
+    const input = box.querySelector<HTMLInputElement>('[data-search-input]');
+    const list = box.querySelector<HTMLUListElement>('[data-search-list]');
+    const dataEl = box.querySelector('[data-search-data]');
+    if (!input || !list || !dataEl) return;
+    const inputEl: HTMLInputElement = input;
+    const listEl: HTMLUListElement = list;
+    const tools = JSON.parse(dataEl.textContent ?? '[]') as {
+      id: string; number: number; name: string; category: string; status: string; text: string;
+    }[];
+    let active = -1;
+    let results: typeof tools = [];
+
+    function score(tool: (typeof tools)[number], query: string) {
+      const name = tool.name.toLowerCase();
+      if (name === query) return 100;
+      if (name.startsWith(query)) return 80;
+      if (name.includes(query)) return 60;
+      if (tool.text.includes(query)) return 30;
+      return 0;
+    }
+
+    function render() {
+      listEl.innerHTML = '';
+      active = -1;
+      if (results.length === 0) {
+        listEl.hidden = true;
+        inputEl.setAttribute('aria-expanded', 'false');
+        return;
+      }
+      results.forEach((tool, index) => {
+        const li = document.createElement('li');
+        li.id = `${inputEl.id}-option-${index}`;
+        li.setAttribute('role', 'option');
+        li.setAttribute('aria-selected', 'false');
+        li.className = 'cursor-pointer rounded-button px-3 py-2.5 text-sm text-ink hover:bg-surface-muted';
+        li.textContent = `#${tool.number} ${tool.name} — ${tool.status === 'available' ? 'Available' : 'Planned'}`;
+        li.addEventListener('mousedown', (event) => {
+          event.preventDefault();
+          window.location.href = `/tools/${tool.id}/`;
+        });
+        listEl.appendChild(li);
+      });
+      listEl.hidden = false;
+      inputEl.setAttribute('aria-expanded', 'true');
+    }
+
+    function setActive(next: number) {
+      const items = [...listEl.children] as HTMLElement[];
+      if (items.length === 0) return;
+      active = (next + items.length) % items.length;
+      items.forEach((item, index) => {
+        item.setAttribute('aria-selected', String(index === active));
+        item.classList.toggle('bg-surface-muted', index === active);
+      });
+      inputEl.setAttribute('aria-activedescendant', items[active].id);
+    }
+
+    inputEl.addEventListener('input', () => {
+      const query = inputEl.value.trim().toLowerCase();
+      results = query
+        ? tools.map((tool) => ({ tool, s: score(tool, query) })).filter((r) => r.s > 0)
+            .sort((a, b) => b.s - a.s || a.tool.number - b.tool.number).slice(0, 8).map((r) => r.tool)
+        : [];
+      render();
+    });
+    inputEl.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowDown') { event.preventDefault(); setActive(active + 1); }
+      if (event.key === 'ArrowUp') { event.preventDefault(); setActive(active - 1); }
+      if (event.key === 'Enter' && active >= 0 && results[active]) {
+        window.location.href = `/tools/${results[active].id}/`;
+      }
+      if (event.key === 'Escape') { listEl.hidden = true; inputEl.setAttribute('aria-expanded', 'false'); }
+    });
+    inputEl.addEventListener('blur', () => window.setTimeout(() => { listEl.hidden = true; }, 120));
+  });
+</script>

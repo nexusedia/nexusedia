@@ -2,8 +2,6 @@
 import Container from './Container.astro';
 import Logo from './Logo.astro';
 import { categoryLinks, companyLinks, site } from '../../config/site';
-
-const year = new Date().getFullYear();
 ---
 
 <footer class="border-t border-line bg-surface">
@@ -54,7 +52,7 @@ const year = new Date().getFullYear();
 
   <div class="border-t border-line">
     <Container class="flex flex-col gap-2 py-5 text-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between">
-      <p>© {year} {site.name}. All rights reserved.</p>
+      <p>© {site.name}. All rights reserved.</p>
       <p>{site.tagline}</p>
     </Container>
   </div>

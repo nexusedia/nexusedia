@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import ToolCard from '../../components/ToolCard.astro';
+import { categories, getCategory } from '../../registry/categories';
+import { toolsByCategory } from '../../registry/index';
+
+export function getStaticPaths() {
+  return categories.map((category) => ({ params: { slug: category.slug } }));
+}
+
+const { slug } = Astro.params;
+const category = getCategory(slug ?? '');
+if (!category) throw new Error(`Unknown category: ${slug}`);
+const categoryTools = toolsByCategory(category.slug).sort((a, b) => a.number - b.number);
+---
+
+<BaseLayout title={category.name} description={`${category.description} ${category.toolCount} tools on Nexusedia.`}>
+  <Section>
+    <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Categories', href: '/categories/' }, { label: category.name }]} />
+    <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{category.name}</h1>
+    <p class="mt-4 max-w-2xl text-base leading-7 text-ink-secondary">
+      {category.description} {category.toolCount} tools, numbered in the official Nexusedia catalog.
+    </p>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {categoryTools.map((tool) => <ToolCard tool={tool} categoryName={category.name} />)}
+    </div>
+  </Section>
+</BaseLayout>

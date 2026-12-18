@@ -1,0 +1,19 @@
+---
+interface Props { formId: string; label?: string; }
+const { formId, label = 'Reset' } = Astro.props;
+---
+<button type="button" data-reset-form={formId} class="inline-flex min-h-11 items-center justify-center rounded-button border border-line bg-surface px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-surface-muted">
+  {label}
+</button>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-reset-form]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const form = document.getElementById(button.dataset.resetForm ?? '');
+      if (form instanceof HTMLFormElement) {
+        form.reset();
+        form.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    });
+  });
+</script>

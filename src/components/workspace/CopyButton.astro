@@ -1,0 +1,26 @@
+---
+interface Props { targetId: string; label?: string; }
+const { targetId, label = 'Copy' } = Astro.props;
+---
+<button type="button" data-copy-target={targetId} class="inline-flex min-h-11 items-center justify-center rounded-button border border-line bg-surface px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-surface-muted">
+  {label}
+</button>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-target]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const target = document.getElementById(button.dataset.copyTarget ?? '');
+      const text = target instanceof HTMLTextAreaElement || target instanceof HTMLInputElement
+        ? target.value
+        : target?.textContent ?? '';
+      try {
+        await navigator.clipboard.writeText(text);
+        const original = button.textContent;
+        button.textContent = 'Copied';
+        window.setTimeout(() => { button.textContent = original; }, 1500);
+      } catch {
+        button.textContent = 'Copy failed';
+      }
+    });
+  });
+</script>

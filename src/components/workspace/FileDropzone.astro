@@ -1,0 +1,59 @@
+---
+interface Props {
+  id: string;
+  accept?: string;
+  maxSizeMb?: number;
+  label?: string;
+}
+const { id, accept = '', maxSizeMb = 25, label = 'Drop a file here or click to choose' } = Astro.props;
+---
+<div>
+  <label
+    for={id}
+    data-dropzone
+    class="flex min-h-40 cursor-pointer flex-col items-center justify-center gap-2 rounded-panel border-2 border-dashed border-line bg-surface-muted px-5 py-8 text-center transition hover:border-primary"
+  >
+    <span class="font-semibold text-ink">{label}</span>
+    <span class="text-sm text-ink-secondary">Maximum size: {maxSizeMb} MB</span>
+    <span data-dropzone-name class="text-sm font-medium text-primary"></span>
+  </label>
+  <input id={id} type="file" accept={accept} class="sr-only" data-dropzone-input data-max-size={maxSizeMb * 1024 * 1024} />
+  <p data-dropzone-error role="alert" class="mt-2 hidden text-sm font-medium text-error"></p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-dropzone]').forEach((zone) => {
+    const input = zone.parentElement?.querySelector<HTMLInputElement>('[data-dropzone-input]');
+    const nameEl = zone.querySelector('[data-dropzone-name]');
+    const errorEl = zone.parentElement?.querySelector<HTMLElement>('[data-dropzone-error]');
+    if (!input) return;
+    const inputEl: HTMLInputElement = input;
+    const maxSize = Number(inputEl.dataset.maxSize ?? 0);
+    function validate() {
+      const file = inputEl.files?.[0];
+      if (errorEl) errorEl.classList.add('hidden');
+      if (!file) return;
+      if (maxSize > 0 && file.size > maxSize) {
+        if (errorEl) {
+          errorEl.textContent = `This file is too large. Maximum size is ${Math.round(maxSize / 1024 / 1024)} MB.`;
+          errorEl.classList.remove('hidden');
+        }
+        inputEl.value = '';
+        if (nameEl) nameEl.textContent = '';
+        return;
+      }
+      if (nameEl) nameEl.textContent = file.name;
+    }
+    inputEl.addEventListener('change', validate);
+    zone.addEventListener('dragover', (event) => event.preventDefault());
+    zone.addEventListener('drop', (event) => {
+      event.preventDefault();
+      const files = (event as DragEvent).dataTransfer?.files;
+      if (files && files.length > 0) {
+        inputEl.files = files;
+        validate();
+        inputEl.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    });
+  });
+</script>

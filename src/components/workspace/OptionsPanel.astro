@@ -1,0 +1,8 @@
+---
+interface Props { title?: string; }
+const { title = 'Options' } = Astro.props;
+---
+<section class="rounded-panel border border-line bg-surface p-5 shadow-card" aria-label={title}>
+  <h2 class="text-sm font-bold uppercase tracking-wide text-ink">{title}</h2>
+  <div class="mt-4 grid gap-4"><slot /></div>
+</section>

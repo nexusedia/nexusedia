@@ -1,0 +1,28 @@
+---
+import Badge from './Badge.astro';
+import type { ToolDefinition } from '../registry/types';
+
+interface Props {
+  tool: ToolDefinition;
+  categoryName: string;
+}
+
+const { tool, categoryName } = Astro.props;
+const planned = tool.status !== 'available';
+---
+
+<a
+  href={`/tools/${tool.id}/`}
+  class:list={[
+    'group flex h-full flex-col gap-3 rounded-card border border-line bg-surface p-5 shadow-card transition hover:-translate-y-0.5 hover:border-primary/50',
+    planned && 'opacity-80',
+  ]}
+>
+  <div class="flex items-start justify-between gap-3">
+    <span class="font-mono text-xs font-semibold text-ink-muted">#{tool.number}</span>
+    <Badge status={tool.status} />
+  </div>
+  <h3 class="text-base font-bold text-ink group-hover:text-primary">{tool.name}</h3>
+  <p class="flex-1 text-sm leading-6 text-ink-secondary">{tool.shortDescription}</p>
+  <p class="text-xs font-semibold uppercase tracking-wide text-ink-muted">{categoryName}</p>
+</a>

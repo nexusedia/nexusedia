@@ -1,13 +1,118 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
-import Breadcrumb from '../components/Breadcrumb.astro';
+import SearchBox from '../components/SearchBox.astro';
+import ToolCard from '../components/ToolCard.astro';
+import CategoryCard from '../components/CategoryCard.astro';
+import { tools } from '../registry/index';
+import { categories, getCategory } from '../registry/categories';
+import { featuredToolIds } from '../../config/featured';
+import { site } from '../../config/site';
+
+const featured = featuredToolIds
+  .map((id) => tools.find((tool) => tool.id === id))
+  .filter((tool) => tool !== undefined);
 ---
 
-<BaseLayout title="Nexusedia" description="Free online tools with real processing. All Your Files. All Your Tools. One Place.">
-  <Section>
-    <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Nexusedia' }]} />
-    <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">All Your Files. All Your Tools. One Place.</h1>
-    <p class="mt-4 max-w-2xl text-base leading-7 text-ink-secondary">Nexusedia is being built step by step. The full homepage, tool directory, and search arrive in the next step. No tool is presented as working until it really works.</p>
+<BaseLayout title="Nexusedia" description={site.description}>
+  <Section class="pb-8 pt-14 text-center sm:pt-20">
+    <h1 class="mx-auto max-w-3xl text-3xl font-extrabold tracking-tight text-ink sm:text-5xl">
+      All Your Files. All Your Tools. One Place.
+    </h1>
+    <p class="mx-auto mt-5 max-w-2xl text-base leading-7 text-ink-secondary sm:text-lg">
+      Free online tools with real processing. Every tool is marked Available only when it really works.
+    </p>
+    <div class="mx-auto mt-8 max-w-2xl text-left">
+      <SearchBox />
+    </div>
+  </Section>
+
+  <Section ariaLabelledby="featured-heading">
+    <h2 id="featured-heading" class="text-2xl font-extrabold text-ink">Featured tools</h2>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {featured.map((tool) => (
+        <ToolCard tool={tool} categoryName={getCategory(tool.category)?.name ?? tool.category} />
+      ))}
+    </div>
+  </Section>
+
+  <Section ariaLabelledby="categories-heading">
+    <h2 id="categories-heading" class="text-2xl font-extrabold text-ink">Categories</h2>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {categories.map((category) => <CategoryCard category={category} />)}
+    </div>
+  </Section>
+
+  <Section ariaLabelledby="recent-heading">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <h2 id="recent-heading" class="text-2xl font-extrabold text-ink">Recently used</h2>
+      <button type="button" data-clear-recent class="min-h-11 rounded-button px-3 text-sm font-semibold text-primary hover:bg-surface-muted">
+        Clear
+      </button>
+    </div>
+    <div data-recent-tools class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+    <p data-recent-empty class="mt-4 text-sm text-ink-secondary">
+      Tools you use will appear here. This list is stored only in your browser.
+    </p>
+    <script type="application/json" data-all-tools set:html={JSON.stringify(tools.map((t) => ({ id: t.id, number: t.number, name: t.name, status: t.status })))} />
+  </Section>
+
+  <Section ariaLabelledby="why-heading">
+    <h2 id="why-heading" class="text-2xl font-extrabold text-ink">Why choose Nexusedia</h2>
+    <div class="mt-6 grid gap-4 sm:grid-cols-3">
+      <div class="rounded-card border border-line bg-surface p-5 shadow-card">
+        <h3 class="font-bold text-ink">Real tools only</h3>
+        <p class="mt-2 text-sm leading-6 text-ink-secondary">No fake progress, fake results, or fake downloads. Planned tools are clearly marked Planned.</p>
+      </div>
+      <div class="rounded-card border border-line bg-surface p-5 shadow-card">
+        <h3 class="font-bold text-ink">Free and open source</h3>
+        <p class="mt-2 text-sm leading-6 text-ink-secondary">Built with free, license-checked open-source libraries. No paid APIs and no API keys.</p>
+      </div>
+      <div class="rounded-card border border-line bg-surface p-5 shadow-card">
+        <h3 class="font-bold text-ink">Fast on every device</h3>
+        <p class="mt-2 text-sm leading-6 text-ink-secondary">A light, responsive design for mobile, tablet, laptop, and desktop, in light and dark mode.</p>
+      </div>
+    </div>
+    <p class="mt-8 max-w-3xl text-sm leading-6 text-ink-secondary">
+      Privacy and security: Nexusedia makes no processing or deletion claim for a tool until that tool's code really guarantees it. Each tool page states exactly how that tool works.
+    </p>
   </Section>
 </BaseLayout>
+
+<script>
+  const container = document.querySelector('[data-recent-tools]');
+  const empty = document.querySelector('[data-recent-empty]');
+  const dataEl = document.querySelector('[data-all-tools]');
+  const clearButton = document.querySelector('[data-clear-recent]');
+  const allTools = JSON.parse(dataEl?.textContent ?? '[]') as { id: string; number: number; name: string; status: string }[];
+
+  function readRecent(): string[] {
+    try {
+      const value = JSON.parse(localStorage.getItem('nexusedia-recent-tools') ?? '[]');
+      return Array.isArray(value) ? value.filter((v) => typeof v === 'string').slice(0, 8) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function renderRecent() {
+    if (!container || !empty) return;
+    const recent = readRecent().map((id) => allTools.find((tool) => tool.id === id)).filter(Boolean);
+    container.innerHTML = '';
+    recent.forEach((tool) => {
+      if (!tool) return;
+      const link = document.createElement('a');
+      link.href = `/tools/${tool.id}/`;
+      link.className = 'rounded-card border border-line bg-surface p-5 font-bold text-ink shadow-card hover:text-primary';
+      link.textContent = `#${tool.number} ${tool.name}`;
+      container.appendChild(link);
+    });
+    (empty as HTMLElement).hidden = recent.length > 0;
+  }
+
+  clearButton?.addEventListener('click', () => {
+    try { localStorage.removeItem('nexusedia-recent-tools'); } catch { /* storage blocked */ }
+    renderRecent();
+  });
+  renderRecent();
+</script>

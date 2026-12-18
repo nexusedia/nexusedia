@@ -1,0 +1,12 @@
+---
+interface Props {
+  /** Blob URL created from a real result. Render this only after a result exists. */
+  href: string;
+  filename: string;
+  label?: string;
+}
+const { href, filename, label = 'Download result' } = Astro.props;
+---
+<a href={href} download={filename} class="inline-flex min-h-11 items-center justify-center rounded-button bg-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-hover dark:text-[#0b1220]">
+  {label}
+</a>

@@ -2,12 +2,91 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Section from '../../components/Section.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
+import SearchBox from '../../components/SearchBox.astro';
+import ToolCard from '../../components/ToolCard.astro';
+import { tools } from '../../registry/index';
+import { categories, getCategory } from '../../registry/categories';
 ---
 
-<BaseLayout title="All Tools" description="Browse Nexusedia online tools by category.">
+<BaseLayout title="All Tools" description="Browse all 175 Nexusedia online tools by category.">
   <Section>
     <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'All Tools' }]} />
     <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">All Tools</h1>
-    <p class="mt-4 max-w-2xl text-base leading-7 text-ink-secondary">The full tool directory arrives in the next step. Tools will be marked Available only when they really work.</p>
+    <p class="mt-4 max-w-2xl text-base leading-7 text-ink-secondary">
+      175 tools in 11 categories. Available tools really work; Planned tools are coming step by step.
+    </p>
+    <div class="mt-8 max-w-2xl">
+      <SearchBox id="directory-search" />
+    </div>
+
+    <div class="mt-8 flex flex-wrap gap-3">
+      <label class="text-sm font-semibold text-ink">
+        Category
+        <select data-filter-category class="ml-2 min-h-11 rounded-button border border-line bg-surface px-3 text-sm text-ink">
+          <option value="">All categories</option>
+          {categories.map((category) => <option value={category.slug}>{category.name}</option>)}
+        </select>
+      </label>
+      <label class="text-sm font-semibold text-ink">
+        Status
+        <select data-filter-status class="ml-2 min-h-11 rounded-button border border-line bg-surface px-3 text-sm text-ink">
+          <option value="">All statuses</option>
+          <option value="available">Available</option>
+          <option value="planned">Planned</option>
+          <option value="blocked">Blocked</option>
+        </select>
+      </label>
+    </div>
+
+    <div data-tool-grid class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {tools.map((tool) => (
+        <div data-tool-item data-category={tool.category} data-status={tool.status}>
+          <ToolCard tool={tool} categoryName={getCategory(tool.category)?.name ?? tool.category} />
+        </div>
+      ))}
+    </div>
+    <div data-empty-state hidden class="mt-10 rounded-card border border-line bg-surface p-6 text-center shadow-card">
+      <p class="font-bold text-ink">No tools match these filters.</p>
+      <button type="button" data-reset-filters class="mt-4 min-h-11 rounded-button bg-primary px-5 text-sm font-semibold text-white dark:text-[#0b1220]">
+        Reset filters
+      </button>
+    </div>
   </Section>
 </BaseLayout>
+
+<script>
+  const categorySelect = document.querySelector<HTMLSelectElement>('[data-filter-category]');
+  const statusSelect = document.querySelector<HTMLSelectElement>('[data-filter-status]');
+  const items = [...document.querySelectorAll<HTMLElement>('[data-tool-item]')];
+  const emptyState = document.querySelector<HTMLElement>('[data-empty-state]');
+
+  function applyFilters(updateUrl = true) {
+    const category = categorySelect?.value ?? '';
+    const status = statusSelect?.value ?? '';
+    let visible = 0;
+    items.forEach((item) => {
+      const show = (!category || item.dataset.category === category) && (!status || item.dataset.status === status);
+      item.hidden = !show;
+      if (show) visible += 1;
+    });
+    if (emptyState) emptyState.hidden = visible > 0;
+    if (updateUrl) {
+      const url = new URL(window.location.href);
+      if (category) url.searchParams.set('category', category); else url.searchParams.delete('category');
+      if (status) url.searchParams.set('status', status); else url.searchParams.delete('status');
+      window.history.replaceState({}, '', url);
+    }
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  if (categorySelect) categorySelect.value = params.get('category') ?? '';
+  if (statusSelect) statusSelect.value = params.get('status') ?? '';
+  categorySelect?.addEventListener('change', () => applyFilters());
+  statusSelect?.addEventListener('change', () => applyFilters());
+  document.querySelector('[data-reset-filters]')?.addEventListener('click', () => {
+    if (categorySelect) categorySelect.value = '';
+    if (statusSelect) statusSelect.value = '';
+    applyFilters();
+  });
+  applyFilters(false);
+</script>

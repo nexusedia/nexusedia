@@ -223,7 +223,7 @@ for (const [index, { category, slug, runType }] of CATALOG.entries()) {
   const i = siblings.indexOf(slug);
   const related = [1, 2, 3].map((n) => siblings[(i + n) % siblings.length]);
   const [inputTypes, outputTypes] = ioTypes(category, slug);
-  const status = 'planned'; // a tool becomes available only when it is built and working
+  const status = slug === 'word-counter' ? 'available' : 'planned';
   const keywords = [...new Set([...slug.split('-'), label.toLowerCase(), 'online', 'free'])];
   const content = `import type { ToolDefinition } from '../../types';
 

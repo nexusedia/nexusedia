@@ -2,6 +2,9 @@
   "name": "nexusedia",
   "main": "src/worker.ts",
   "compatibility_date": "2026-12-25",
+  "vars": {
+    "SITE_URL": "https://nexusedia.1mshakir111.workers.dev"
+  },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS"

@@ -1,0 +1,9 @@
+{
+  "name": "nexusedia",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-25",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS"
+  }
+}

@@ -28,7 +28,7 @@
     "tesseract.js": "7.0.0",
     "turndown": "7.2.5"
   },
-  "description": "Nexusedia — All Your Files. All Your Tools. One Place. Free online tools with real, browser-based processing.",
+  "description": "Nexusedia \u2014 All Your Files. All Your Tools. One Place. Free online tools with real, browser-based processing.",
   "devDependencies": {
     "@astrojs/check": "0.9.6",
     "@types/node": "26.6.12",
@@ -45,7 +45,7 @@
   "name": "nexusedia",
   "private": true,
   "scripts": {
-    "build": "astro build",
+    "build": "node scripts/generate-registry.mjs && astro build",
     "check": "astro check",
     "dev": "astro dev",
     "preview": "astro preview",

@@ -149,6 +149,21 @@ import MultiPageOcr from '../../tools/ocr/multi-page-ocr/MultiPageOcr';
 import OcrToWord from '../../tools/ocr/ocr-to-word/OcrToWord';
 import OcrToSearchablePdf from '../../tools/ocr/ocr-to-searchable-pdf/OcrToSearchablePdf';
 import OcrTextExport from '../../tools/ocr/ocr-text-export/OcrTextExport';
+import ImagesToPptx from '../../tools/powerpoint/images-to-pptx/ImagesToPptx';
+import PptMetadataViewer from '../../tools/powerpoint/ppt-metadata-viewer/PptMetadataViewer';
+import PptViewer from '../../tools/powerpoint/ppt-viewer/PptViewer';
+import PptxToImages from '../../tools/powerpoint/pptx-to-images/PptxToImages';
+import Mp3Converter from '../../tools/media/mp3-converter/Mp3Converter';
+import WavConverter from '../../tools/media/wav-converter/WavConverter';
+import AudioCompressor from '../../tools/media/audio-compressor/AudioCompressor';
+import AudioCutter from '../../tools/media/audio-cutter/AudioCutter';
+import AudioMerger from '../../tools/media/audio-merger/AudioMerger';
+import Mp4Converter from '../../tools/media/mp4-converter/Mp4Converter';
+import VideoCompressor from '../../tools/media/video-compressor/VideoCompressor';
+import VideoToMp3 from '../../tools/media/video-to-mp3/VideoToMp3';
+import VideoCutter from '../../tools/media/video-cutter/VideoCutter';
+import VideoMerger from '../../tools/media/video-merger/VideoMerger';
+import VideoResizer from '../../tools/media/video-resizer/VideoResizer';
 ---
 
 <ToolLayout tool={tool}>
@@ -292,4 +307,19 @@ import OcrTextExport from '../../tools/ocr/ocr-text-export/OcrTextExport';
   {tool.id === 'ocr-to-word' && <OcrToWord client:load />}
   {tool.id === 'ocr-to-searchable-pdf' && <OcrToSearchablePdf client:load />}
   {tool.id === 'ocr-text-export' && <OcrTextExport client:load />}
+  {tool.id === 'images-to-pptx' && <ImagesToPptx client:load />}
+  {tool.id === 'ppt-metadata-viewer' && <PptMetadataViewer client:load />}
+  {tool.id === 'ppt-viewer' && <PptViewer client:load />}
+  {tool.id === 'pptx-to-images' && <PptxToImages client:load />}
+  {tool.id === 'mp3-converter' && <Mp3Converter client:load />}
+  {tool.id === 'wav-converter' && <WavConverter client:load />}
+  {tool.id === 'audio-compressor' && <AudioCompressor client:load />}
+  {tool.id === 'audio-cutter' && <AudioCutter client:load />}
+  {tool.id === 'audio-merger' && <AudioMerger client:load />}
+  {tool.id === 'mp4-converter' && <Mp4Converter client:load />}
+  {tool.id === 'video-compressor' && <VideoCompressor client:load />}
+  {tool.id === 'video-to-mp3' && <VideoToMp3 client:load />}
+  {tool.id === 'video-cutter' && <VideoCutter client:load />}
+  {tool.id === 'video-merger' && <VideoMerger client:load />}
+  {tool.id === 'video-resizer' && <VideoResizer client:load />}
 </ToolLayout>

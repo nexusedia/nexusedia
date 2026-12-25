@@ -364,6 +364,21 @@ for (const [index, { category, slug, runType }] of CATALOG.entries()) {
     'ocr-to-word',
     'ocr-to-searchable-pdf',
     'ocr-text-export',
+    'images-to-pptx',
+    'ppt-metadata-viewer',
+    'ppt-viewer',
+    'pptx-to-images',
+    'mp3-converter',
+    'wav-converter',
+    'audio-compressor',
+    'audio-cutter',
+    'audio-merger',
+    'mp4-converter',
+    'video-compressor',
+    'video-to-mp3',
+    'video-cutter',
+    'video-merger',
+    'video-resizer',
   ]);
   const status = AVAILABLE.has(slug) ? 'available' : 'planned';
   const keywords = [...new Set([...slug.split('-'), label.toLowerCase(), 'online', 'free'])];

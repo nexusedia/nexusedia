@@ -164,6 +164,24 @@ import VideoToMp3 from '../../tools/media/video-to-mp3/VideoToMp3';
 import VideoCutter from '../../tools/media/video-cutter/VideoCutter';
 import VideoMerger from '../../tools/media/video-merger/VideoMerger';
 import VideoResizer from '../../tools/media/video-resizer/VideoResizer';
+import PdfCompressor from '../../tools/pdf/pdf-compressor/PdfCompressor';
+import PdfProtect from '../../tools/pdf/pdf-protect/PdfProtect';
+import PdfUnlock from '../../tools/pdf/pdf-unlock/PdfUnlock';
+import PdfCompare from '../../tools/pdf/pdf-compare/PdfCompare';
+import PdfFlatten from '../../tools/pdf/pdf-flatten/PdfFlatten';
+import PdfGrayscale from '../../tools/pdf/pdf-grayscale/PdfGrayscale';
+import DocumentMerger from '../../tools/document/document-merger/DocumentMerger';
+import DocumentSplitter from '../../tools/document/document-splitter/DocumentSplitter';
+import DocxToPdf from '../../tools/document/docx-to-pdf/DocxToPdf';
+import DocxToRtf from '../../tools/document/docx-to-rtf/DocxToRtf';
+import RtfToDocx from '../../tools/document/rtf-to-docx/RtfToDocx';
+import OdtToDocx from '../../tools/document/odt-to-docx/OdtToDocx';
+import DocxToOdt from '../../tools/document/docx-to-odt/DocxToOdt';
+import DocToDocx from '../../tools/document/doc-to-docx/DocToDocx';
+import DocxToDoc from '../../tools/document/docx-to-doc/DocxToDoc';
+import ExcelToPdf from '../../tools/spreadsheet/excel-to-pdf/ExcelToPdf';
+import PptToPdf from '../../tools/powerpoint/ppt-to-pdf/PptToPdf';
+import SevenZExtractor from '../../tools/archive/7z-extractor/SevenZExtractor';
 ---
 
 <ToolLayout tool={tool}>
@@ -322,4 +340,22 @@ import VideoResizer from '../../tools/media/video-resizer/VideoResizer';
   {tool.id === 'video-cutter' && <VideoCutter client:load />}
   {tool.id === 'video-merger' && <VideoMerger client:load />}
   {tool.id === 'video-resizer' && <VideoResizer client:load />}
+  {tool.id === 'pdf-compressor' && <PdfCompressor client:load />}
+  {tool.id === 'pdf-protect' && <PdfProtect client:load />}
+  {tool.id === 'pdf-unlock' && <PdfUnlock client:load />}
+  {tool.id === 'pdf-compare' && <PdfCompare client:load />}
+  {tool.id === 'pdf-flatten' && <PdfFlatten client:load />}
+  {tool.id === 'pdf-grayscale' && <PdfGrayscale client:load />}
+  {tool.id === 'document-merger' && <DocumentMerger client:load />}
+  {tool.id === 'document-splitter' && <DocumentSplitter client:load />}
+  {tool.id === 'docx-to-pdf' && <DocxToPdf client:load />}
+  {tool.id === 'docx-to-rtf' && <DocxToRtf client:load />}
+  {tool.id === 'rtf-to-docx' && <RtfToDocx client:load />}
+  {tool.id === 'odt-to-docx' && <OdtToDocx client:load />}
+  {tool.id === 'docx-to-odt' && <DocxToOdt client:load />}
+  {tool.id === 'doc-to-docx' && <DocToDocx client:load />}
+  {tool.id === 'docx-to-doc' && <DocxToDoc client:load />}
+  {tool.id === 'excel-to-pdf' && <ExcelToPdf client:load />}
+  {tool.id === 'ppt-to-pdf' && <PptToPdf client:load />}
+  {tool.id === '7z-extractor' && <SevenZExtractor client:load />}
 </ToolLayout>

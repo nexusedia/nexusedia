@@ -354,6 +354,16 @@ for (const [index, { category, slug, runType }] of CATALOG.entries()) {
     'file-extension-checker',
     'file-mime-type-checker',
     'file-size-converter',
+    'image-to-text',
+    'pdf-to-text',
+    'scanned-pdf-ocr',
+    'urdu-ocr',
+    'arabic-ocr',
+    'hindi-ocr',
+    'multi-page-ocr',
+    'ocr-to-word',
+    'ocr-to-searchable-pdf',
+    'ocr-text-export',
   ]);
   const status = AVAILABLE.has(slug) ? 'available' : 'planned';
   const keywords = [...new Set([...slug.split('-'), label.toLowerCase(), 'online', 'free'])];

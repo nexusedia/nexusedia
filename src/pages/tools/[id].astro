@@ -139,6 +139,16 @@ import FileCompressor from '../../tools/archive/file-compressor/FileCompressor';
 import FileExtensionChecker from '../../tools/archive/file-extension-checker/FileExtensionChecker';
 import FileMimeTypeChecker from '../../tools/archive/file-mime-type-checker/FileMimeTypeChecker';
 import FileSizeConverter from '../../tools/archive/file-size-converter/FileSizeConverter';
+import ImageToText from '../../tools/ocr/image-to-text/ImageToText';
+import PdfToText from '../../tools/ocr/pdf-to-text/PdfToText';
+import ScannedPdfOcr from '../../tools/ocr/scanned-pdf-ocr/ScannedPdfOcr';
+import UrduOcr from '../../tools/ocr/urdu-ocr/UrduOcr';
+import ArabicOcr from '../../tools/ocr/arabic-ocr/ArabicOcr';
+import HindiOcr from '../../tools/ocr/hindi-ocr/HindiOcr';
+import MultiPageOcr from '../../tools/ocr/multi-page-ocr/MultiPageOcr';
+import OcrToWord from '../../tools/ocr/ocr-to-word/OcrToWord';
+import OcrToSearchablePdf from '../../tools/ocr/ocr-to-searchable-pdf/OcrToSearchablePdf';
+import OcrTextExport from '../../tools/ocr/ocr-text-export/OcrTextExport';
 ---
 
 <ToolLayout tool={tool}>
@@ -272,4 +282,14 @@ import FileSizeConverter from '../../tools/archive/file-size-converter/FileSizeC
   {tool.id === 'file-extension-checker' && <FileExtensionChecker client:load />}
   {tool.id === 'file-mime-type-checker' && <FileMimeTypeChecker client:load />}
   {tool.id === 'file-size-converter' && <FileSizeConverter client:load />}
+  {tool.id === 'image-to-text' && <ImageToText client:load />}
+  {tool.id === 'pdf-to-text' && <PdfToText client:load />}
+  {tool.id === 'scanned-pdf-ocr' && <ScannedPdfOcr client:load />}
+  {tool.id === 'urdu-ocr' && <UrduOcr client:load />}
+  {tool.id === 'arabic-ocr' && <ArabicOcr client:load />}
+  {tool.id === 'hindi-ocr' && <HindiOcr client:load />}
+  {tool.id === 'multi-page-ocr' && <MultiPageOcr client:load />}
+  {tool.id === 'ocr-to-word' && <OcrToWord client:load />}
+  {tool.id === 'ocr-to-searchable-pdf' && <OcrToSearchablePdf client:load />}
+  {tool.id === 'ocr-text-export' && <OcrTextExport client:load />}
 </ToolLayout>

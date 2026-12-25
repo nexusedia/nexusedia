@@ -39,3 +39,41 @@ src/pages/         Routes (home, tools, categories, info pages)
 src/registry/      One registry file per tool, plus categories and index
 src/styles/        Global CSS and theme design tokens
 src/tools/         Tool logic and UI, grouped by category
+```
+
+## Tool catalog
+
+The only approved tool list is [docs/tool-catalog.md](docs/tool-catalog.md):
+175 tools in 11 categories, numbered 1 to 175. Registry files are generated from it:
+
+```powershell
+node scripts/generate-registry.mjs
+npm run check:registry
+```
+
+## Adding a tool
+
+1. Create one registry file in `src/registry/tools/<category>/<slug>.ts`.
+2. Add it to `src/registry/index.ts`.
+3. Create the tool logic in `src/tools/<category>/<slug>/`.
+4. Mark it Available only when it really works.
+
+## Brand
+
+Logo files live in `public/logo/`. Colors, typography, design tokens, and
+usage rules are documented in
+[docs/brand-and-design-spec.md](docs/brand-and-design-spec.md).
+
+## Status
+
+173 of the 175 catalog tools are built and marked Available. The two
+legacy PowerPoint conversion tools (PPT to PPTX and PPTX to PPT) remain
+Planned because no free, reliable, license-safe browser method exists for
+the old binary PowerPoint format yet. Tools process files in the browser,
+so user files are not uploaded for processing.
+
+## License
+
+The Nexusedia name, logo, and website content belong to the project owner.
+Third-party open-source libraries remain under their own licenses, which
+are checked before use.

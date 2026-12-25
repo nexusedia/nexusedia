@@ -4,10 +4,17 @@ import Section from '../components/Section.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 ---
 
-<BaseLayout title="Privacy Policy" description="Nexusedia privacy policy.">
+<BaseLayout title="Privacy Policy" description="How Nexusedia handles your files and data.">
   <Section>
     <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Privacy Policy' }]} />
     <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">Privacy Policy</h1>
-    <p class="mt-4 max-w-2xl text-base leading-7 text-ink-secondary">This privacy policy will be completed before launch and will describe exactly what the website does. Nexusedia does not claim browser-only processing for any tool until that tool really works that way.</p>
+    <div class="mt-6 grid max-w-3xl gap-5 text-base leading-7 text-ink-secondary">
+
+      <p><strong class="text-ink">Your files stay on your device.</strong> Nexusedia tools process files in your browser. Files you open in a tool are not uploaded to a Nexusedia server for processing.</p>
+      <p>The site stores only small preferences in your browser, such as your light or dark theme and recently used tools. You can clear these at any time from your browser settings and from the recently used tools section.</p>
+      <p>Some tools download free open-source engine files, such as OCR language data, so they can run in your browser. Those downloads contain program code and language data, not your files.</p>
+      <p>If advertising or analytics are added in the future, this policy will be updated before they are used, and any consent choice required will be shown clearly.</p>
+
+    </div>
   </Section>
 </BaseLayout>

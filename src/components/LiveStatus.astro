@@ -1,0 +1,60 @@
+<a
+  href="/status/"
+  data-live-status
+  class="hidden min-h-11 items-center gap-2 rounded-button border border-line bg-surface px-3 text-xs font-semibold text-ink-secondary shadow-sm transition hover:text-ink sm:inline-flex"
+  aria-live="polite"
+>
+  <span data-status-dot class="h-2.5 w-2.5 shrink-0 rounded-full bg-slate-400" aria-hidden="true"></span>
+  <span data-status-label>Status Unknown</span>
+</a>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-live-status]');
+  const dot = root?.querySelector<HTMLElement>('[data-status-dot]');
+  const label = root?.querySelector<HTMLElement>('[data-status-label]');
+  let timer: number | undefined;
+
+  function setStatus(state: 'ok' | 'partial' | 'down' | 'unknown') {
+    if (!dot || !label) return;
+    const config = {
+      ok: ['bg-emerald-500', 'All Systems Operational'],
+      partial: ['bg-amber-500', 'Some Services Experiencing Issues'],
+      down: ['bg-red-500', 'Service Unavailable'],
+      unknown: ['bg-slate-400', 'Status Unknown'],
+    } as const;
+    dot.className = `h-2.5 w-2.5 shrink-0 rounded-full ${config[state][0]}`;
+    label.textContent = config[state][1];
+    root?.setAttribute('data-state', state);
+  }
+
+  async function checkStatus() {
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 5000);
+    try {
+      const [health, favicon] = await Promise.allSettled([
+        fetch('/api/health', { signal: controller.signal, cache: 'no-store' }),
+        fetch('/favicon.svg', { signal: controller.signal, cache: 'no-store' }),
+      ]);
+      const healthOk = health.status === 'fulfilled' && health.value.ok;
+      const resourceOk = favicon.status === 'fulfilled' && favicon.value.ok;
+      if (healthOk && resourceOk) setStatus('ok');
+      else if (healthOk || resourceOk) setStatus('partial');
+      else if (health.status === 'fulfilled') setStatus('down');
+      else setStatus('unknown');
+    } catch {
+      setStatus('unknown');
+    } finally {
+      window.clearTimeout(timeout);
+    }
+  }
+
+  function schedule() {
+    window.clearInterval(timer);
+    if (!document.hidden) {
+      void checkStatus();
+      timer = window.setInterval(() => void checkStatus(), 60000);
+    }
+  }
+  document.addEventListener('visibilitychange', schedule);
+  schedule();
+</script>

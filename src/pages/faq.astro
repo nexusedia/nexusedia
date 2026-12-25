@@ -4,10 +4,18 @@ import Section from '../components/Section.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 ---
 
-<BaseLayout title="FAQ" description="Frequently asked questions about Nexusedia.">
+<BaseLayout title="FAQ" description="Answers about Nexusedia tools, privacy and file limits.">
   <Section>
     <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'FAQ' }]} />
     <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">Frequently Asked Questions</h1>
-    <p class="mt-4 max-w-2xl text-base leading-7 text-ink-secondary">Questions and answers will be added as tools become available. No tool is presented as working until it really works.</p>
+    <div class="mt-6 grid max-w-3xl gap-5 text-base leading-7 text-ink-secondary">
+
+      <div><h2 class="text-lg font-bold text-ink">Are the tools really free?</h2><p class="mt-1">Yes. The tools on Nexusedia are free to use, with no account needed.</p></div>
+      <div><h2 class="text-lg font-bold text-ink">Are my files uploaded?</h2><p class="mt-1">No. Processing runs in your browser on your own device, which also keeps the site fast when many people use it.</p></div>
+      <div><h2 class="text-lg font-bold text-ink">Why is there a file size limit?</h2><p class="mt-1">Limits protect your device memory, especially on phones. Each tool shows its own limit before you start.</p></div>
+      <div><h2 class="text-lg font-bold text-ink">What if a result looks wrong?</h2><p class="mt-1">Check the original file and try a clearer or smaller file. OCR and legacy document formats can produce errors, and tools say so honestly where that applies.</p></div>
+      <div><h2 class="text-lg font-bold text-ink">Can I request a tool?</h2><p class="mt-1">Yes, through the contact page. Tell us what the tool should do and which file types it should handle.</p></div>
+
+    </div>
   </Section>
 </BaseLayout>

@@ -2,6 +2,7 @@
 import Container from './Container.astro';
 import Logo from './Logo.astro';
 import ThemeSwitcher from './ThemeSwitcher.astro';
+import LiveStatus from './LiveStatus.astro';
 import { mainNav } from '../../config/site';
 
 const currentPath = Astro.url.pathname;
@@ -29,8 +30,7 @@ const currentPath = Astro.url.pathname;
     </nav>
 
     <div class="ml-auto flex items-center gap-2">
-      {/* Empty status slot. The real live status arrives in Prompt 5. */}
-      <div data-status-slot aria-hidden="true"></div>
+      <LiveStatus />
 
       <a
         href="/tools/"

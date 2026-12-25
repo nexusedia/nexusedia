@@ -4,10 +4,60 @@ import Section from '../components/Section.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 ---
 
-<BaseLayout title="System Status" description="Nexusedia system status.">
+<BaseLayout title="System Status" description="Live Nexusedia system status from real health checks.">
   <Section>
     <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'System Status' }]} />
     <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">System Status</h1>
-    <p class="mt-4 max-w-2xl text-base leading-7 text-ink-secondary">Live system status is not active yet. It will be added with real health checks in a later step. No status is claimed until those checks really run.</p>
+    <p class="mt-4 max-w-2xl text-base leading-7 text-ink-secondary">
+      This page runs real checks in your browser: the health endpoint and a required site
+      resource. Nothing is shown as working unless the check really succeeds.
+    </p>
+    <div class="mt-8 grid max-w-3xl gap-3" data-status-rows aria-live="polite">
+      <div class="flex min-h-14 items-center justify-between gap-4 rounded-card border border-line bg-surface px-5 py-3">
+        <span class="font-semibold text-ink">Website health endpoint</span>
+        <span data-health-state class="text-sm font-semibold text-ink-secondary">Checking...</span>
+      </div>
+      <div class="flex min-h-14 items-center justify-between gap-4 rounded-card border border-line bg-surface px-5 py-3">
+        <span class="font-semibold text-ink">Site resources</span>
+        <span data-resource-state class="text-sm font-semibold text-ink-secondary">Checking...</span>
+      </div>
+      <div class="flex min-h-14 items-center justify-between gap-4 rounded-card border border-line bg-surface px-5 py-3">
+        <span class="font-semibold text-ink">Browser tools</span>
+        <span class="text-sm font-semibold text-ink-secondary">Run on your device</span>
+      </div>
+    </div>
+    <p class="mt-4 text-sm text-ink-secondary" data-last-check></p>
   </Section>
 </BaseLayout>
+
+<script>
+  const healthState = document.querySelector<HTMLElement>('[data-health-state]');
+  const resourceState = document.querySelector<HTMLElement>('[data-resource-state]');
+  const lastCheck = document.querySelector<HTMLElement>('[data-last-check]');
+
+  async function runChecks() {
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 5000);
+    try {
+      const [health, resource] = await Promise.allSettled([
+        fetch('/api/health', { signal: controller.signal, cache: 'no-store' }),
+        fetch('/favicon.svg', { signal: controller.signal, cache: 'no-store' }),
+      ]);
+      if (healthState) {
+        healthState.textContent = health.status === 'fulfilled' && health.value.ok
+          ? 'Operational' : 'Unavailable';
+      }
+      if (resourceState) {
+        resourceState.textContent = resource.status === 'fulfilled' && resource.value.ok
+          ? 'Operational' : 'Unavailable';
+      }
+      if (lastCheck && health.status === 'fulfilled' && health.value.ok) {
+        lastCheck.textContent = `Last successful check: ${new Date().toLocaleTimeString()}`;
+      }
+    } finally {
+      window.clearTimeout(timeout);
+    }
+  }
+  void runChecks();
+  window.setInterval(() => { if (!document.hidden) void runChecks(); }, 60000);
+</script>

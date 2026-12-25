@@ -4,10 +4,16 @@ import Section from '../components/Section.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 ---
 
-<BaseLayout title="Terms" description="Nexusedia terms of use.">
+<BaseLayout title="Terms of Use" description="Terms for using Nexusedia free online tools.">
   <Section>
-    <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Terms' }]} />
+    <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Terms of Use' }]} />
     <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">Terms of Use</h1>
-    <p class="mt-4 max-w-2xl text-base leading-7 text-ink-secondary">These terms will be completed before launch.</p>
+    <div class="mt-6 grid max-w-3xl gap-5 text-base leading-7 text-ink-secondary">
+
+      <p>Nexusedia provides free online tools for lawful personal and professional use. You are responsible for the files you process and for keeping your own backups.</p>
+      <p>Only unlock or open protected files that you own or have permission to use, with their correct password.</p>
+      <p>Tools are provided as they are. Results can depend on the file and browser, so check important output before relying on it. Nexusedia is not responsible for lost data, so keep originals of important files.</p>
+
+    </div>
   </Section>
 </BaseLayout>

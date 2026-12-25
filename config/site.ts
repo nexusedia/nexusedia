@@ -4,7 +4,7 @@ export const site = {
   description:
     'Nexusedia is a free online tools website. Convert, compress, edit, and manage your files with real, original tools.',
   // Set SITE_URL in the environment when the real domain is final.
-  url: import.meta.env.SITE_URL ?? 'https://nexusedia.example.com',
+  url: import.meta.env.SITE_URL ?? 'https://nexusedia.1mshakir111.workers.dev',
   locale: 'en_US',
   themeColor: '#0B1220',
 } as const;

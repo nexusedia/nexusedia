@@ -66,11 +66,8 @@ usage rules are documented in
 
 ## Status
 
-173 of the 175 catalog tools are built and marked Available. The two
-legacy PowerPoint conversion tools (PPT to PPTX and PPTX to PPT) remain
-Planned because no free, reliable, license-safe browser method exists for
-the old binary PowerPoint format yet. Tools process files in the browser,
-so user files are not uploaded for processing.
+All 175 catalog tools are built and marked Available. Tools process
+files in the browser, so user files are not uploaded for processing.
 
 ## License
 

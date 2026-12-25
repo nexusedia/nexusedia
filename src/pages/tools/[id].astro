@@ -182,6 +182,8 @@ import DocxToDoc from '../../tools/document/docx-to-doc/DocxToDoc';
 import ExcelToPdf from '../../tools/spreadsheet/excel-to-pdf/ExcelToPdf';
 import PptToPdf from '../../tools/powerpoint/ppt-to-pdf/PptToPdf';
 import SevenZExtractor from '../../tools/archive/7z-extractor/SevenZExtractor';
+import PptToPptx from '../../tools/powerpoint/ppt-to-pptx/PptToPptx';
+import PptxToPpt from '../../tools/powerpoint/pptx-to-ppt/PptxToPpt';
 ---
 
 <ToolLayout tool={tool}>
@@ -358,4 +360,6 @@ import SevenZExtractor from '../../tools/archive/7z-extractor/SevenZExtractor';
   {tool.id === 'excel-to-pdf' && <ExcelToPdf client:load />}
   {tool.id === 'ppt-to-pdf' && <PptToPdf client:load />}
   {tool.id === '7z-extractor' && <SevenZExtractor client:load />}
+  {tool.id === 'ppt-to-pptx' && <PptToPptx client:load />}
+  {tool.id === 'pptx-to-ppt' && <PptxToPpt client:load />}
 </ToolLayout>

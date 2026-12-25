@@ -397,6 +397,8 @@ for (const [index, { category, slug, runType }] of CATALOG.entries()) {
     'excel-to-pdf',
     'ppt-to-pdf',
     '7z-extractor',
+    'ppt-to-pptx',
+    'pptx-to-ppt',
   ]);
   const status = AVAILABLE.has(slug) ? 'available' : 'planned';
   const keywords = [...new Set([...slug.split('-'), label.toLowerCase(), 'online', 'free'])];

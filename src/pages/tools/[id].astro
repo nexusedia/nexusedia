@@ -103,6 +103,26 @@ import CsvFormatter from '../../tools/spreadsheet/csv-formatter/CsvFormatter';
 import CsvColumnExtractor from '../../tools/spreadsheet/csv-column-extractor/CsvColumnExtractor';
 import DuplicateRowRemover from '../../tools/spreadsheet/duplicate-row-remover/DuplicateRowRemover';
 import ExcelSheetNameChecker from '../../tools/spreadsheet/excel-sheet-name-checker/ExcelSheetNameChecker';
+import PdfMerger from '../../tools/pdf/pdf-merger/PdfMerger';
+import PdfSplitter from '../../tools/pdf/pdf-splitter/PdfSplitter';
+import PdfToJpg from '../../tools/pdf/pdf-to-jpg/PdfToJpg';
+import PdfToPng from '../../tools/pdf/pdf-to-png/PdfToPng';
+import JpgToPdf from '../../tools/pdf/jpg-to-pdf/JpgToPdf';
+import PngToPdf from '../../tools/pdf/png-to-pdf/PngToPdf';
+import PdfReader from '../../tools/pdf/pdf-reader/PdfReader';
+import PdfPageOrganizer from '../../tools/pdf/pdf-page-organizer/PdfPageOrganizer';
+import PdfRotate from '../../tools/pdf/pdf-rotate/PdfRotate';
+import PdfCrop from '../../tools/pdf/pdf-crop/PdfCrop';
+import PdfDeletePages from '../../tools/pdf/pdf-delete-pages/PdfDeletePages';
+import PdfExtractPages from '../../tools/pdf/pdf-extract-pages/PdfExtractPages';
+import PdfAddPages from '../../tools/pdf/pdf-add-pages/PdfAddPages';
+import PdfWatermark from '../../tools/pdf/pdf-watermark/PdfWatermark';
+import PdfPageNumber from '../../tools/pdf/pdf-page-number/PdfPageNumber';
+import PdfSign from '../../tools/pdf/pdf-sign/PdfSign';
+import PdfMetadataEditor from '../../tools/pdf/pdf-metadata-editor/PdfMetadataEditor';
+import PdfHeaderFooter from '../../tools/pdf/pdf-header-footer/PdfHeaderFooter';
+import PdfBookletMaker from '../../tools/pdf/pdf-booklet-maker/PdfBookletMaker';
+import PdfFormFiller from '../../tools/pdf/pdf-form-filler/PdfFormFiller';
 ---
 
 <ToolLayout tool={tool}>
@@ -200,4 +220,24 @@ import ExcelSheetNameChecker from '../../tools/spreadsheet/excel-sheet-name-chec
   {tool.id === 'csv-column-extractor' && <CsvColumnExtractor client:load />}
   {tool.id === 'duplicate-row-remover' && <DuplicateRowRemover client:load />}
   {tool.id === 'excel-sheet-name-checker' && <ExcelSheetNameChecker client:load />}
+  {tool.id === 'pdf-merger' && <PdfMerger client:load />}
+  {tool.id === 'pdf-splitter' && <PdfSplitter client:load />}
+  {tool.id === 'pdf-to-jpg' && <PdfToJpg client:load />}
+  {tool.id === 'pdf-to-png' && <PdfToPng client:load />}
+  {tool.id === 'jpg-to-pdf' && <JpgToPdf client:load />}
+  {tool.id === 'png-to-pdf' && <PngToPdf client:load />}
+  {tool.id === 'pdf-reader' && <PdfReader client:load />}
+  {tool.id === 'pdf-page-organizer' && <PdfPageOrganizer client:load />}
+  {tool.id === 'pdf-rotate' && <PdfRotate client:load />}
+  {tool.id === 'pdf-crop' && <PdfCrop client:load />}
+  {tool.id === 'pdf-delete-pages' && <PdfDeletePages client:load />}
+  {tool.id === 'pdf-extract-pages' && <PdfExtractPages client:load />}
+  {tool.id === 'pdf-add-pages' && <PdfAddPages client:load />}
+  {tool.id === 'pdf-watermark' && <PdfWatermark client:load />}
+  {tool.id === 'pdf-page-number' && <PdfPageNumber client:load />}
+  {tool.id === 'pdf-sign' && <PdfSign client:load />}
+  {tool.id === 'pdf-metadata-editor' && <PdfMetadataEditor client:load />}
+  {tool.id === 'pdf-header-footer' && <PdfHeaderFooter client:load />}
+  {tool.id === 'pdf-booklet-maker' && <PdfBookletMaker client:load />}
+  {tool.id === 'pdf-form-filler' && <PdfFormFiller client:load />}
 </ToolLayout>

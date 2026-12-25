@@ -306,6 +306,18 @@ for (const [index, { category, slug, runType }] of CATALOG.entries()) {
     'svg-to-png',
     'png-to-ico',
     'image-format-detector',
+    'excel-to-csv',
+    'csv-to-excel',
+    'csv-to-json',
+    'json-to-csv',
+    'excel-merger',
+    'excel-splitter',
+    'excel-viewer',
+    'csv-viewer',
+    'csv-formatter',
+    'csv-column-extractor',
+    'duplicate-row-remover',
+    'excel-sheet-name-checker',
   ]);
   const status = AVAILABLE.has(slug) ? 'available' : 'planned';
   const keywords = [...new Set([...slug.split('-'), label.toLowerCase(), 'online', 'free'])];

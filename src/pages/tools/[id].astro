@@ -91,6 +91,18 @@ import ImageBase64Converter from '../../tools/image/image-base64-converter/Image
 import SvgToPng from '../../tools/image/svg-to-png/SvgToPng';
 import PngToIco from '../../tools/image/png-to-ico/PngToIco';
 import ImageFormatDetector from '../../tools/image/image-format-detector/ImageFormatDetector';
+import ExcelToCsv from '../../tools/spreadsheet/excel-to-csv/ExcelToCsv';
+import CsvToExcel from '../../tools/spreadsheet/csv-to-excel/CsvToExcel';
+import CsvToJson from '../../tools/spreadsheet/csv-to-json/CsvToJson';
+import JsonToCsv from '../../tools/spreadsheet/json-to-csv/JsonToCsv';
+import ExcelMerger from '../../tools/spreadsheet/excel-merger/ExcelMerger';
+import ExcelSplitter from '../../tools/spreadsheet/excel-splitter/ExcelSplitter';
+import ExcelViewer from '../../tools/spreadsheet/excel-viewer/ExcelViewer';
+import CsvViewer from '../../tools/spreadsheet/csv-viewer/CsvViewer';
+import CsvFormatter from '../../tools/spreadsheet/csv-formatter/CsvFormatter';
+import CsvColumnExtractor from '../../tools/spreadsheet/csv-column-extractor/CsvColumnExtractor';
+import DuplicateRowRemover from '../../tools/spreadsheet/duplicate-row-remover/DuplicateRowRemover';
+import ExcelSheetNameChecker from '../../tools/spreadsheet/excel-sheet-name-checker/ExcelSheetNameChecker';
 ---
 
 <ToolLayout tool={tool}>
@@ -176,4 +188,16 @@ import ImageFormatDetector from '../../tools/image/image-format-detector/ImageFo
   {tool.id === 'svg-to-png' && <SvgToPng client:load />}
   {tool.id === 'png-to-ico' && <PngToIco client:load />}
   {tool.id === 'image-format-detector' && <ImageFormatDetector client:load />}
+  {tool.id === 'excel-to-csv' && <ExcelToCsv client:load />}
+  {tool.id === 'csv-to-excel' && <CsvToExcel client:load />}
+  {tool.id === 'csv-to-json' && <CsvToJson client:load />}
+  {tool.id === 'json-to-csv' && <JsonToCsv client:load />}
+  {tool.id === 'excel-merger' && <ExcelMerger client:load />}
+  {tool.id === 'excel-splitter' && <ExcelSplitter client:load />}
+  {tool.id === 'excel-viewer' && <ExcelViewer client:load />}
+  {tool.id === 'csv-viewer' && <CsvViewer client:load />}
+  {tool.id === 'csv-formatter' && <CsvFormatter client:load />}
+  {tool.id === 'csv-column-extractor' && <CsvColumnExtractor client:load />}
+  {tool.id === 'duplicate-row-remover' && <DuplicateRowRemover client:load />}
+  {tool.id === 'excel-sheet-name-checker' && <ExcelSheetNameChecker client:load />}
 </ToolLayout>

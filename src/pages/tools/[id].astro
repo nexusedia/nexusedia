@@ -67,6 +67,30 @@ import BarcodeGenerator from '../../tools/utilities/barcode-generator/BarcodeGen
 import PasswordGenerator from '../../tools/utilities/password-generator/PasswordGenerator';
 import PercentageCalculator from '../../tools/utilities/percentage-calculator/PercentageCalculator';
 import UnitConverter from '../../tools/utilities/unit-converter/UnitConverter';
+import ImageCompressor from '../../tools/image/image-compressor/ImageCompressor';
+import ImageResizer from '../../tools/image/image-resizer/ImageResizer';
+import ImageCropper from '../../tools/image/image-cropper/ImageCropper';
+import ImageRotator from '../../tools/image/image-rotator/ImageRotator';
+import ImageFlipper from '../../tools/image/image-flipper/ImageFlipper';
+import ImageConverter from '../../tools/image/image-converter/ImageConverter';
+import JpgToPng from '../../tools/image/jpg-to-png/JpgToPng';
+import PngToJpg from '../../tools/image/png-to-jpg/PngToJpg';
+import JpgToWebp from '../../tools/image/jpg-to-webp/JpgToWebp';
+import WebpToJpg from '../../tools/image/webp-to-jpg/WebpToJpg';
+import PngToWebp from '../../tools/image/png-to-webp/PngToWebp';
+import WebpToPng from '../../tools/image/webp-to-png/WebpToPng';
+import ImageToPdf from '../../tools/image/image-to-pdf/ImageToPdf';
+import ImageBorderMaker from '../../tools/image/image-border-maker/ImageBorderMaker';
+import ImageWatermark from '../../tools/image/image-watermark/ImageWatermark';
+import ImageMetadataViewer from '../../tools/image/image-metadata-viewer/ImageMetadataViewer';
+import ImageMetadataRemover from '../../tools/image/image-metadata-remover/ImageMetadataRemover';
+import ImageColorPicker from '../../tools/image/image-color-picker/ImageColorPicker';
+import ImagePixelCounter from '../../tools/image/image-pixel-counter/ImagePixelCounter';
+import ImageDimensionChecker from '../../tools/image/image-dimension-checker/ImageDimensionChecker';
+import ImageBase64Converter from '../../tools/image/image-base64-converter/ImageBase64Converter';
+import SvgToPng from '../../tools/image/svg-to-png/SvgToPng';
+import PngToIco from '../../tools/image/png-to-ico/PngToIco';
+import ImageFormatDetector from '../../tools/image/image-format-detector/ImageFormatDetector';
 ---
 
 <ToolLayout tool={tool}>
@@ -128,4 +152,28 @@ import UnitConverter from '../../tools/utilities/unit-converter/UnitConverter';
   {tool.id === 'password-generator' && <PasswordGenerator client:load />}
   {tool.id === 'percentage-calculator' && <PercentageCalculator client:load />}
   {tool.id === 'unit-converter' && <UnitConverter client:load />}
+  {tool.id === 'image-compressor' && <ImageCompressor client:load />}
+  {tool.id === 'image-resizer' && <ImageResizer client:load />}
+  {tool.id === 'image-cropper' && <ImageCropper client:load />}
+  {tool.id === 'image-rotator' && <ImageRotator client:load />}
+  {tool.id === 'image-flipper' && <ImageFlipper client:load />}
+  {tool.id === 'image-converter' && <ImageConverter client:load />}
+  {tool.id === 'jpg-to-png' && <JpgToPng client:load />}
+  {tool.id === 'png-to-jpg' && <PngToJpg client:load />}
+  {tool.id === 'jpg-to-webp' && <JpgToWebp client:load />}
+  {tool.id === 'webp-to-jpg' && <WebpToJpg client:load />}
+  {tool.id === 'png-to-webp' && <PngToWebp client:load />}
+  {tool.id === 'webp-to-png' && <WebpToPng client:load />}
+  {tool.id === 'image-to-pdf' && <ImageToPdf client:load />}
+  {tool.id === 'image-border-maker' && <ImageBorderMaker client:load />}
+  {tool.id === 'image-watermark' && <ImageWatermark client:load />}
+  {tool.id === 'image-metadata-viewer' && <ImageMetadataViewer client:load />}
+  {tool.id === 'image-metadata-remover' && <ImageMetadataRemover client:load />}
+  {tool.id === 'image-color-picker' && <ImageColorPicker client:load />}
+  {tool.id === 'image-pixel-counter' && <ImagePixelCounter client:load />}
+  {tool.id === 'image-dimension-checker' && <ImageDimensionChecker client:load />}
+  {tool.id === 'image-base64-converter' && <ImageBase64Converter client:load />}
+  {tool.id === 'svg-to-png' && <SvgToPng client:load />}
+  {tool.id === 'png-to-ico' && <PngToIco client:load />}
+  {tool.id === 'image-format-detector' && <ImageFormatDetector client:load />}
 </ToolLayout>

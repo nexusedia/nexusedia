@@ -28,6 +28,25 @@ export function getStaticPaths() {
 const { id } = Astro.params;
 const tool = getTool(id ?? '');
 if (!tool) throw new Error(`Unknown tool: ${id}`);
+import TextToSlug from '../../tools/text/text-to-slug/TextToSlug';
+import SlugToText from '../../tools/text/slug-to-text/SlugToText';
+import TextTrimmer from '../../tools/text/text-trimmer/TextTrimmer';
+import UrlEncoder from '../../tools/text/url-encoder/UrlEncoder';
+import UrlDecoder from '../../tools/text/url-decoder/UrlDecoder';
+import HtmlEntityEncoder from '../../tools/text/html-entity-encoder/HtmlEntityEncoder';
+import HtmlEntityDecoder from '../../tools/text/html-entity-decoder/HtmlEntityDecoder';
+import Base64Encoder from '../../tools/text/base64-encoder/Base64Encoder';
+import Base64Decoder from '../../tools/text/base64-decoder/Base64Decoder';
+import BinaryToText from '../../tools/text/binary-to-text/BinaryToText';
+import TextToBinary from '../../tools/text/text-to-binary/TextToBinary';
+import FindAndReplace from '../../tools/text/find-and-replace/FindAndReplace';
+import TextCompare from '../../tools/text/text-compare/TextCompare';
+import DuplicateWordFinder from '../../tools/text/duplicate-word-finder/DuplicateWordFinder';
+import TextSplitter from '../../tools/text/text-splitter/TextSplitter';
+import TextJoiner from '../../tools/text/text-joiner/TextJoiner';
+import TextRepeater from '../../tools/text/text-repeater/TextRepeater';
+import MorseCodeConverter from '../../tools/text/morse-code-converter/MorseCodeConverter';
+import LoremIpsumGenerator from '../../tools/text/lorem-ipsum-generator/LoremIpsumGenerator';
 ---
 
 <ToolLayout tool={tool}>
@@ -50,4 +69,23 @@ if (!tool) throw new Error(`Unknown tool: ${id}`);
   {tool.id === 'remove-empty-lines' && <RemoveEmptyLines client:load />}
   {tool.id === 'remove-duplicate-lines' && <RemoveDuplicateLines client:load />}
   {tool.id === 'remove-extra-spaces' && <RemoveExtraSpaces client:load />}
+  {tool.id === 'text-to-slug' && <TextToSlug client:load />}
+  {tool.id === 'slug-to-text' && <SlugToText client:load />}
+  {tool.id === 'text-trimmer' && <TextTrimmer client:load />}
+  {tool.id === 'url-encoder' && <UrlEncoder client:load />}
+  {tool.id === 'url-decoder' && <UrlDecoder client:load />}
+  {tool.id === 'html-entity-encoder' && <HtmlEntityEncoder client:load />}
+  {tool.id === 'html-entity-decoder' && <HtmlEntityDecoder client:load />}
+  {tool.id === 'base64-encoder' && <Base64Encoder client:load />}
+  {tool.id === 'base64-decoder' && <Base64Decoder client:load />}
+  {tool.id === 'binary-to-text' && <BinaryToText client:load />}
+  {tool.id === 'text-to-binary' && <TextToBinary client:load />}
+  {tool.id === 'find-and-replace' && <FindAndReplace client:load />}
+  {tool.id === 'text-compare' && <TextCompare client:load />}
+  {tool.id === 'duplicate-word-finder' && <DuplicateWordFinder client:load />}
+  {tool.id === 'text-splitter' && <TextSplitter client:load />}
+  {tool.id === 'text-joiner' && <TextJoiner client:load />}
+  {tool.id === 'text-repeater' && <TextRepeater client:load />}
+  {tool.id === 'morse-code-converter' && <MorseCodeConverter client:load />}
+  {tool.id === 'lorem-ipsum-generator' && <LoremIpsumGenerator client:load />}
 </ToolLayout>

@@ -2,6 +2,16 @@
 import ToolLayout from '../../layouts/ToolLayout.astro';
 import { tools, getTool } from '../../registry/index';
 import WordCounter from '../../tools/text/word-counter/WordCounter';
+import CharacterCounter from '../../tools/text/character-counter/CharacterCounter';
+import SentenceCounter from '../../tools/text/sentence-counter/SentenceCounter';
+import ParagraphCounter from '../../tools/text/paragraph-counter/ParagraphCounter';
+import LineCounter from '../../tools/text/line-counter/LineCounter';
+import LetterCounter from '../../tools/text/letter-counter/LetterCounter';
+import TextCaseConverter from '../../tools/text/text-case-converter/TextCaseConverter';
+import UppercaseConverter from '../../tools/text/uppercase-converter/UppercaseConverter';
+import LowercaseConverter from '../../tools/text/lowercase-converter/LowercaseConverter';
+import TitleCaseConverter from '../../tools/text/title-case-converter/TitleCaseConverter';
+import SentenceCaseConverter from '../../tools/text/sentence-case-converter/SentenceCaseConverter';
 
 export function getStaticPaths() {
   return tools.map((tool) => ({ params: { id: tool.id } }));
@@ -14,4 +24,14 @@ if (!tool) throw new Error(`Unknown tool: ${id}`);
 
 <ToolLayout tool={tool}>
   {tool.id === 'word-counter' && <WordCounter client:load />}
+  {tool.id === 'character-counter' && <CharacterCounter client:load />}
+  {tool.id === 'sentence-counter' && <SentenceCounter client:load />}
+  {tool.id === 'paragraph-counter' && <ParagraphCounter client:load />}
+  {tool.id === 'line-counter' && <LineCounter client:load />}
+  {tool.id === 'letter-counter' && <LetterCounter client:load />}
+  {tool.id === 'text-case-converter' && <TextCaseConverter client:load />}
+  {tool.id === 'uppercase-converter' && <UppercaseConverter client:load />}
+  {tool.id === 'lowercase-converter' && <LowercaseConverter client:load />}
+  {tool.id === 'title-case-converter' && <TitleCaseConverter client:load />}
+  {tool.id === 'sentence-case-converter' && <SentenceCaseConverter client:load />}
 </ToolLayout>

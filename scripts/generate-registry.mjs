@@ -223,7 +223,20 @@ for (const [index, { category, slug, runType }] of CATALOG.entries()) {
   const i = siblings.indexOf(slug);
   const related = [1, 2, 3].map((n) => siblings[(i + n) % siblings.length]);
   const [inputTypes, outputTypes] = ioTypes(category, slug);
-  const status = slug === 'word-counter' ? 'available' : 'planned';
+  const AVAILABLE = new Set([
+    'word-counter',
+    'character-counter',
+    'sentence-counter',
+    'paragraph-counter',
+    'line-counter',
+    'letter-counter',
+    'text-case-converter',
+    'uppercase-converter',
+    'lowercase-converter',
+    'title-case-converter',
+    'sentence-case-converter',
+  ]);
+  const status = AVAILABLE.has(slug) ? 'available' : 'planned';
   const keywords = [...new Set([...slug.split('-'), label.toLowerCase(), 'online', 'free'])];
   const content = `import type { ToolDefinition } from '../../types';
 

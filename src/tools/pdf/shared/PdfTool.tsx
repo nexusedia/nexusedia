@@ -343,7 +343,7 @@ export default function PdfTool({ variant }: { variant: PdfVariant }) {
         </label>
         {files.length > 0 && (
           <p className="mt-3 text-sm text-ink-secondary">
-            {files.map((f) => f.name).join(', ')}{pageCount ? `, ${pageCount} pages` : ''}
+            {files.map((f) => f.name).join(', ')}{pageCount ? `, ${pageCount} page${pageCount === 1 ? '' : 's'}` : ''}
           </p>
         )}
         <div className="mt-4 grid gap-3">

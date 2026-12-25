@@ -47,6 +47,26 @@ import TextJoiner from '../../tools/text/text-joiner/TextJoiner';
 import TextRepeater from '../../tools/text/text-repeater/TextRepeater';
 import MorseCodeConverter from '../../tools/text/morse-code-converter/MorseCodeConverter';
 import LoremIpsumGenerator from '../../tools/text/lorem-ipsum-generator/LoremIpsumGenerator';
+import JsonFormatter from '../../tools/developer/json-formatter/JsonFormatter';
+import JsonValidator from '../../tools/developer/json-validator/JsonValidator';
+import XmlFormatter from '../../tools/developer/xml-formatter/XmlFormatter';
+import XmlValidator from '../../tools/developer/xml-validator/XmlValidator';
+import HtmlFormatter from '../../tools/developer/html-formatter/HtmlFormatter';
+import HtmlMinifier from '../../tools/developer/html-minifier/HtmlMinifier';
+import CssFormatter from '../../tools/developer/css-formatter/CssFormatter';
+import CssMinifier from '../../tools/developer/css-minifier/CssMinifier';
+import JavascriptFormatter from '../../tools/developer/javascript-formatter/JavascriptFormatter';
+import JavascriptMinifier from '../../tools/developer/javascript-minifier/JavascriptMinifier';
+import SqlFormatter from '../../tools/developer/sql-formatter/SqlFormatter';
+import SqlMinifier from '../../tools/developer/sql-minifier/SqlMinifier';
+import RegexTester from '../../tools/developer/regex-tester/RegexTester';
+import UuidGenerator from '../../tools/developer/uuid-generator/UuidGenerator';
+import HashGenerator from '../../tools/developer/hash-generator/HashGenerator';
+import QrCodeGenerator from '../../tools/utilities/qr-code-generator/QrCodeGenerator';
+import BarcodeGenerator from '../../tools/utilities/barcode-generator/BarcodeGenerator';
+import PasswordGenerator from '../../tools/utilities/password-generator/PasswordGenerator';
+import PercentageCalculator from '../../tools/utilities/percentage-calculator/PercentageCalculator';
+import UnitConverter from '../../tools/utilities/unit-converter/UnitConverter';
 ---
 
 <ToolLayout tool={tool}>
@@ -88,4 +108,24 @@ import LoremIpsumGenerator from '../../tools/text/lorem-ipsum-generator/LoremIps
   {tool.id === 'text-repeater' && <TextRepeater client:load />}
   {tool.id === 'morse-code-converter' && <MorseCodeConverter client:load />}
   {tool.id === 'lorem-ipsum-generator' && <LoremIpsumGenerator client:load />}
+  {tool.id === 'json-formatter' && <JsonFormatter client:load />}
+  {tool.id === 'json-validator' && <JsonValidator client:load />}
+  {tool.id === 'xml-formatter' && <XmlFormatter client:load />}
+  {tool.id === 'xml-validator' && <XmlValidator client:load />}
+  {tool.id === 'html-formatter' && <HtmlFormatter client:load />}
+  {tool.id === 'html-minifier' && <HtmlMinifier client:load />}
+  {tool.id === 'css-formatter' && <CssFormatter client:load />}
+  {tool.id === 'css-minifier' && <CssMinifier client:load />}
+  {tool.id === 'javascript-formatter' && <JavascriptFormatter client:load />}
+  {tool.id === 'javascript-minifier' && <JavascriptMinifier client:load />}
+  {tool.id === 'sql-formatter' && <SqlFormatter client:load />}
+  {tool.id === 'sql-minifier' && <SqlMinifier client:load />}
+  {tool.id === 'regex-tester' && <RegexTester client:load />}
+  {tool.id === 'uuid-generator' && <UuidGenerator client:load />}
+  {tool.id === 'hash-generator' && <HashGenerator client:load />}
+  {tool.id === 'qr-code-generator' && <QrCodeGenerator client:load />}
+  {tool.id === 'barcode-generator' && <BarcodeGenerator client:load />}
+  {tool.id === 'password-generator' && <PasswordGenerator client:load />}
+  {tool.id === 'percentage-calculator' && <PercentageCalculator client:load />}
+  {tool.id === 'unit-converter' && <UnitConverter client:load />}
 </ToolLayout>

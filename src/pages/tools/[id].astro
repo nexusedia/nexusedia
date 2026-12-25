@@ -123,6 +123,22 @@ import PdfMetadataEditor from '../../tools/pdf/pdf-metadata-editor/PdfMetadataEd
 import PdfHeaderFooter from '../../tools/pdf/pdf-header-footer/PdfHeaderFooter';
 import PdfBookletMaker from '../../tools/pdf/pdf-booklet-maker/PdfBookletMaker';
 import PdfFormFiller from '../../tools/pdf/pdf-form-filler/PdfFormFiller';
+import DocxToTxt from '../../tools/document/docx-to-txt/DocxToTxt';
+import DocxToHtml from '../../tools/document/docx-to-html/DocxToHtml';
+import DocxToMarkdown from '../../tools/document/docx-to-markdown/DocxToMarkdown';
+import TxtToDocx from '../../tools/document/txt-to-docx/TxtToDocx';
+import HtmlToDocx from '../../tools/document/html-to-docx/HtmlToDocx';
+import MarkdownToDocx from '../../tools/document/markdown-to-docx/MarkdownToDocx';
+import DocumentPageCounter from '../../tools/document/document-page-counter/DocumentPageCounter';
+import DocumentWordCounter from '../../tools/document/document-word-counter/DocumentWordCounter';
+import DocumentMetadataViewer from '../../tools/document/document-metadata-viewer/DocumentMetadataViewer';
+import DocumentViewer from '../../tools/document/document-viewer/DocumentViewer';
+import ZipCreator from '../../tools/archive/zip-creator/ZipCreator';
+import ZipExtractor from '../../tools/archive/zip-extractor/ZipExtractor';
+import FileCompressor from '../../tools/archive/file-compressor/FileCompressor';
+import FileExtensionChecker from '../../tools/archive/file-extension-checker/FileExtensionChecker';
+import FileMimeTypeChecker from '../../tools/archive/file-mime-type-checker/FileMimeTypeChecker';
+import FileSizeConverter from '../../tools/archive/file-size-converter/FileSizeConverter';
 ---
 
 <ToolLayout tool={tool}>
@@ -240,4 +256,20 @@ import PdfFormFiller from '../../tools/pdf/pdf-form-filler/PdfFormFiller';
   {tool.id === 'pdf-header-footer' && <PdfHeaderFooter client:load />}
   {tool.id === 'pdf-booklet-maker' && <PdfBookletMaker client:load />}
   {tool.id === 'pdf-form-filler' && <PdfFormFiller client:load />}
+  {tool.id === 'docx-to-txt' && <DocxToTxt client:load />}
+  {tool.id === 'docx-to-html' && <DocxToHtml client:load />}
+  {tool.id === 'docx-to-markdown' && <DocxToMarkdown client:load />}
+  {tool.id === 'txt-to-docx' && <TxtToDocx client:load />}
+  {tool.id === 'html-to-docx' && <HtmlToDocx client:load />}
+  {tool.id === 'markdown-to-docx' && <MarkdownToDocx client:load />}
+  {tool.id === 'document-page-counter' && <DocumentPageCounter client:load />}
+  {tool.id === 'document-word-counter' && <DocumentWordCounter client:load />}
+  {tool.id === 'document-metadata-viewer' && <DocumentMetadataViewer client:load />}
+  {tool.id === 'document-viewer' && <DocumentViewer client:load />}
+  {tool.id === 'zip-creator' && <ZipCreator client:load />}
+  {tool.id === 'zip-extractor' && <ZipExtractor client:load />}
+  {tool.id === 'file-compressor' && <FileCompressor client:load />}
+  {tool.id === 'file-extension-checker' && <FileExtensionChecker client:load />}
+  {tool.id === 'file-mime-type-checker' && <FileMimeTypeChecker client:load />}
+  {tool.id === 'file-size-converter' && <FileSizeConverter client:load />}
 </ToolLayout>

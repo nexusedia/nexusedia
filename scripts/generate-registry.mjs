@@ -338,6 +338,22 @@ for (const [index, { category, slug, runType }] of CATALOG.entries()) {
     'pdf-header-footer',
     'pdf-booklet-maker',
     'pdf-form-filler',
+    'docx-to-txt',
+    'docx-to-html',
+    'docx-to-markdown',
+    'txt-to-docx',
+    'html-to-docx',
+    'markdown-to-docx',
+    'document-page-counter',
+    'document-word-counter',
+    'document-metadata-viewer',
+    'document-viewer',
+    'zip-creator',
+    'zip-extractor',
+    'file-compressor',
+    'file-extension-checker',
+    'file-mime-type-checker',
+    'file-size-converter',
   ]);
   const status = AVAILABLE.has(slug) ? 'available' : 'planned';
   const keywords = [...new Set([...slug.split('-'), label.toLowerCase(), 'online', 'free'])];

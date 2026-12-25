@@ -235,6 +235,14 @@ for (const [index, { category, slug, runType }] of CATALOG.entries()) {
     'lowercase-converter',
     'title-case-converter',
     'sentence-case-converter',
+    'remove-extra-spaces',
+    'remove-duplicate-lines',
+    'remove-empty-lines',
+    'sort-text-lines',
+    'reverse-text',
+    'reverse-words',
+    'text-formatter',
+    'text-cleaner',
   ]);
   const status = AVAILABLE.has(slug) ? 'available' : 'planned';
   const keywords = [...new Set([...slug.split('-'), label.toLowerCase(), 'online', 'free'])];

@@ -12,6 +12,14 @@ import UppercaseConverter from '../../tools/text/uppercase-converter/UppercaseCo
 import LowercaseConverter from '../../tools/text/lowercase-converter/LowercaseConverter';
 import TitleCaseConverter from '../../tools/text/title-case-converter/TitleCaseConverter';
 import SentenceCaseConverter from '../../tools/text/sentence-case-converter/SentenceCaseConverter';
+import TextCleaner from '../../tools/text/text-cleaner/TextCleaner';
+import TextFormatter from '../../tools/text/text-formatter/TextFormatter';
+import ReverseWords from '../../tools/text/reverse-words/ReverseWords';
+import ReverseText from '../../tools/text/reverse-text/ReverseText';
+import SortTextLines from '../../tools/text/sort-text-lines/SortTextLines';
+import RemoveEmptyLines from '../../tools/text/remove-empty-lines/RemoveEmptyLines';
+import RemoveDuplicateLines from '../../tools/text/remove-duplicate-lines/RemoveDuplicateLines';
+import RemoveExtraSpaces from '../../tools/text/remove-extra-spaces/RemoveExtraSpaces';
 
 export function getStaticPaths() {
   return tools.map((tool) => ({ params: { id: tool.id } }));
@@ -34,4 +42,12 @@ if (!tool) throw new Error(`Unknown tool: ${id}`);
   {tool.id === 'lowercase-converter' && <LowercaseConverter client:load />}
   {tool.id === 'title-case-converter' && <TitleCaseConverter client:load />}
   {tool.id === 'sentence-case-converter' && <SentenceCaseConverter client:load />}
+  {tool.id === 'text-cleaner' && <TextCleaner client:load />}
+  {tool.id === 'text-formatter' && <TextFormatter client:load />}
+  {tool.id === 'reverse-words' && <ReverseWords client:load />}
+  {tool.id === 'reverse-text' && <ReverseText client:load />}
+  {tool.id === 'sort-text-lines' && <SortTextLines client:load />}
+  {tool.id === 'remove-empty-lines' && <RemoveEmptyLines client:load />}
+  {tool.id === 'remove-duplicate-lines' && <RemoveDuplicateLines client:load />}
+  {tool.id === 'remove-extra-spaces' && <RemoveExtraSpaces client:load />}
 </ToolLayout>

@@ -67,12 +67,14 @@ export default function UtilityTool({ variant }: { variant: UtilityVariant }) {
     }
   }, [variant, text, barcodeFormat]);
 
-  const password = useMemo(
-    () => (variant === 'password-generator' ? generatePassword(length, lower, upper, digits, symbols) : ''),
+  const [password, setPassword] = useState('');
+  useEffect(() => {
+    if (variant === 'password-generator') {
+      setPassword(generatePassword(length, lower, upper, digits, symbols));
+    }
     // passwordSeed forces regeneration
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [variant, length, lower, upper, digits, symbols, passwordSeed],
-  );
+  }, [variant, length, lower, upper, digits, symbols, passwordSeed]);
 
   const percentResult = useMemo(() => {
     const a = Number(first); const b = Number(second);

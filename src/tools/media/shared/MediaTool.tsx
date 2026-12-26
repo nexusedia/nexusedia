@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import {
-  ALL_FORMATS, AudioSampleSink, AudioSampleSource, BlobSource, BufferTarget, Conversion,
+  ALL_FORMATS, AudioSample, AudioSampleSink, AudioSampleSource, BlobSource, BufferTarget, Conversion,
   Input, Mp3OutputFormat, Mp4OutputFormat, Output, Quality, VideoSampleSink,
   VideoSampleSource, WavOutputFormat,
 } from 'mediabunny';
@@ -94,7 +94,7 @@ export default function MediaTool({ variant }: { variant: MediaVariant }) {
     return new Blob([buffer], { type: toMp3 ? 'audio/mpeg' : toWav ? 'audio/wav' : 'video/mp4' });
   }
 
-  async function merge(): Promise<Blob> {
+  async function merge(audioCodec: 'aac' | 'opus' = 'aac'): Promise<Blob> {
     if (!mp3Registered) { registerMp3Encoder(); mp3Registered = true; }
     const isVideo = variant === 'video-merger';
     const output = new Output({
@@ -102,7 +102,7 @@ export default function MediaTool({ variant }: { variant: MediaVariant }) {
       target: new BufferTarget(),
     });
     const videoSource = isVideo ? new VideoSampleSource({ codec: 'avc', quality: new Quality('medium') }) : null;
-    const audioSource = new AudioSampleSource({ codec: isVideo ? 'aac' : 'mp3', quality: new Quality('medium') });
+    const audioSource = new AudioSampleSource({ codec: isVideo ? audioCodec : 'mp3', quality: new Quality('medium') });
     if (videoSource) output.addVideoTrack(videoSource);
     output.addAudioTrack(audioSource);
     await output.start();
@@ -125,8 +125,37 @@ export default function MediaTool({ variant }: { variant: MediaVariant }) {
       if (audioTrack) {
         const sink = new AudioSampleSink(audioTrack);
         for await (const sample of sink.samples()) {
-          sample.setTimestamp(sample.timestamp + offset);
-          await audioSource.add(sample);
+          // Normalize every file to stereo 44100 Hz so files with different
+          // channel counts or sample rates can merge into one track.
+          const frames = sample.numberOfFrames;
+          const channels: Float32Array[] = [];
+          for (let ch = 0; ch < sample.numberOfChannels; ch += 1) {
+            const data = new Float32Array(frames);
+            sample.copyTo(data, { planeIndex: ch, format: 'f32-planar' });
+            channels.push(data);
+          }
+          const targetRate = 44100;
+          const targetFrames = Math.max(1, Math.round((frames / sample.sampleRate) * targetRate));
+          const interleaved = new Float32Array(targetFrames * 2);
+          for (let i = 0; i < targetFrames; i += 1) {
+            const pos = (i / targetRate) * sample.sampleRate;
+            const index = Math.min(frames - 1, Math.floor(pos));
+            const next = Math.min(frames - 1, index + 1);
+            const frac = pos - index;
+            for (let ch = 0; ch < 2; ch += 1) {
+              const source = channels[Math.min(ch, channels.length - 1)];
+              interleaved[i * 2 + ch] = source[index] * (1 - frac) + source[next] * frac;
+            }
+          }
+          const normalized = new AudioSample({
+            data: interleaved,
+            format: 'f32',
+            numberOfChannels: 2,
+            sampleRate: targetRate,
+            timestamp: sample.timestamp + offset,
+          });
+          await audioSource.add(normalized);
+          normalized.close();
           sample.close();
         }
       }
@@ -142,7 +171,18 @@ export default function MediaTool({ variant }: { variant: MediaVariant }) {
     if (!files.length) return;
     setBusy(true); setError(''); setDownload(null);
     try {
-      const blob = multiple ? await merge() : await convert(files[0]);
+      let blob: Blob;
+      if (multiple) {
+        try {
+          blob = await merge();
+        } catch (mergeError) {
+          // Some browsers cannot encode AAC; retry video merging with Opus audio.
+          if (variant !== 'video-merger') throw mergeError;
+          blob = await merge('opus');
+        }
+      } else {
+        blob = await convert(files[0]);
+      }
       const ext = blob.type === 'audio/mpeg' ? 'mp3' : blob.type === 'audio/wav' ? 'wav' : 'mp4';
       const base = files[0].name.replace(/\.[^.]+$/, '') || 'media';
       setDownload({ name: `${base}-nexusedia.${ext}`, url: URL.createObjectURL(blob), size: blob.size });

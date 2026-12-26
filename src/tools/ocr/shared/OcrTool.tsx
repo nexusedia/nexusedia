@@ -76,7 +76,12 @@ export default function OcrTool({ variant }: { variant: OcrVariant }) {
     try {
       const { createWorker } = await import('tesseract.js');
       setProgress('Loading OCR engine and language data...');
+      const localLanguages = ['eng', 'urd', 'ara', 'hin'];
+      const useLocalLanguageData = language.split('+').every((code) => localLanguages.includes(code));
       const worker = await createWorker(language, undefined, {
+        workerPath: `${window.location.origin}/ocr/worker.js`,
+        corePath: `${window.location.origin}/ocr`,
+        ...(useLocalLanguageData ? { langPath: `${window.location.origin}/ocr/lang` } : {}),
         logger: (message: { status: string; progress: number }) => {
           if (message.status === 'recognizing text') {
             setProgress(`Recognizing text: ${Math.round(message.progress * 100)}%`);

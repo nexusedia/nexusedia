@@ -163,6 +163,7 @@ export default function DocumentTool({ variant }: { variant: DocumentVariant }) 
         <h2 className="text-sm font-bold uppercase tracking-wide text-ink">Your document</h2>
         <label className="mt-4 flex min-h-32 cursor-pointer flex-col items-center justify-center gap-2 rounded-card border-2 border-dashed border-line bg-background px-4 py-6 text-center text-sm font-medium text-ink-secondary transition hover:bg-surface-muted">
           <span>Choose a file or drop it here</span>
+          <span className="mt-1 inline-flex min-h-11 items-center rounded-xl bg-primary px-5 py-2 font-semibold text-white">Select file</span>
           <span className="text-xs">{textInputMode ? 'Text, HTML or Markdown file, or paste below' : 'DOCX file'}, maximum 25 MB. Processing stays in your browser.</span>
           <input type="file" accept={textInputMode ? '.txt,.html,.htm,.md,text/plain,text/html,text/markdown' : '.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document'}
             className="sr-only" onChange={(e) => {

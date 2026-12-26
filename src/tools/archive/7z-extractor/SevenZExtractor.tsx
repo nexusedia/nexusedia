@@ -45,6 +45,7 @@ export default function SevenZExtractor() {
         <h2 className="text-sm font-bold uppercase tracking-wide text-ink">Your archive</h2>
         <label className="mt-4 flex min-h-32 cursor-pointer flex-col items-center justify-center gap-2 rounded-card border-2 border-dashed border-line bg-background px-4 py-6 text-center text-sm font-medium text-ink-secondary transition hover:bg-surface-muted">
           <span>Choose a 7Z file or drop it here</span>
+          <span className="mt-1 inline-flex min-h-11 items-center rounded-xl bg-primary px-5 py-2 font-semibold text-white">Select file</span>
           <span className="text-xs">Maximum 100 MB. Extraction stays in your browser.</span>
           <input type="file" accept=".7z,application/x-7z-compressed" className="sr-only"
             onChange={(e) => {

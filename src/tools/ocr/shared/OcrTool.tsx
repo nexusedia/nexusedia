@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { PDFDocument, StandardFonts } from 'pdf-lib';
 import { Document, Packer, Paragraph, TextRun } from 'docx';
 
@@ -66,6 +66,12 @@ export default function OcrTool({ variant }: { variant: OcrVariant }) {
   const [download, setDownload] = useState<{ name: string; url: string } | null>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [previews, setPreviews] = useState<string[]>([]);
+  useEffect(() => {
+    const urls = files.filter((f) => f.type.startsWith('image/')).map((f) => URL.createObjectURL(f));
+    setPreviews(urls);
+    return () => urls.forEach((url) => URL.revokeObjectURL(url));
+  }, [files]);
   const title = TITLES[variant];
   const pdfInput = ['pdf-to-text', 'scanned-pdf-ocr', 'multi-page-ocr', 'ocr-to-searchable-pdf'].includes(variant);
   const fullText = results.map((page, i) => results.length > 1 ? `--- Page ${i + 1} ---\n${page.text}` : page.text).join('\n\n');
@@ -159,6 +165,7 @@ export default function OcrTool({ variant }: { variant: OcrVariant }) {
         <h2 className="text-sm font-bold uppercase tracking-wide text-ink">Your file</h2>
         <label className="mt-4 flex min-h-32 cursor-pointer flex-col items-center justify-center gap-2 rounded-card border-2 border-dashed border-line bg-background px-4 py-6 text-center text-sm font-medium text-ink-secondary transition hover:bg-surface-muted">
           <span>{pdfInput ? 'Choose a PDF or image, or drop it here' : 'Choose an image or PDF, or drop it here'}</span>
+          <span className="mt-1 inline-flex min-h-11 items-center rounded-xl bg-primary px-5 py-2 font-semibold text-white">Select file</span>
           <span className="text-xs">Maximum 50 MB. OCR runs in your browser.</span>
           <input type="file" multiple={variant === 'multi-page-ocr'} accept="image/*,application/pdf,.pdf" className="sr-only"
             onChange={(e) => {
@@ -168,6 +175,15 @@ export default function OcrTool({ variant }: { variant: OcrVariant }) {
             }} />
         </label>
         {files.length > 0 && <p className="mt-3 text-sm text-ink-secondary">{files.map((f) => f.name).join(', ')}</p>}
+        {previews.length > 0 && (
+          <div className="mt-3 grid grid-cols-2 gap-3">
+            {previews.map((url, index) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={url} src={url} alt={`Selected image ${index + 1} preview`}
+                className="max-h-64 w-full rounded-card border border-line object-contain" />
+            ))}
+          </div>
+        )}
         <label className="mt-4 grid gap-1 text-sm font-medium text-ink">Document language
           <select value={language} onChange={(e) => setLanguage(e.target.value)} className={smallClass}>
             <option value="eng">English</option>

@@ -146,6 +146,7 @@ export default function PowerpointTool({ variant }: { variant: PptVariant }) {
         <h2 className="text-sm font-bold uppercase tracking-wide text-ink">Your file</h2>
         <label className="mt-4 flex min-h-32 cursor-pointer flex-col items-center justify-center gap-2 rounded-card border-2 border-dashed border-line bg-background px-4 py-6 text-center text-sm font-medium text-ink-secondary transition hover:bg-surface-muted">
           <span>{imageInput ? 'Choose images or drop them here' : 'Choose a PPTX file or drop it here'}</span>
+          <span className="mt-1 inline-flex min-h-11 items-center rounded-xl bg-primary px-5 py-2 font-semibold text-white">Select file</span>
           <span className="text-xs">Maximum 50 MB. Processing stays in your browser.</span>
           <input type="file" multiple={imageInput} accept={imageInput ? 'image/*' : '.pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation'}
             className="sr-only" onChange={(e) => {

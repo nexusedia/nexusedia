@@ -1,0 +1,21 @@
+---
+interface Props { slug: string; size?: number }
+const { slug, size = 22 } = Astro.props;
+const styles: Record<string, { bg: string; fg: string; path: string }> = {
+  text: { bg: '#DBEAFE', fg: '#1D4ED8', path: 'M4 7V5h16v2M9 20h6M12 5v15' },
+  pdf: { bg: '#FEE2E2', fg: '#B91C1C', path: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6' },
+  ocr: { bg: '#E0E7FF', fg: '#4338CA', path: 'M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7 12h10' },
+  document: { bg: '#FEF3C7', fg: '#B45309', path: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4' },
+  spreadsheet: { bg: '#DCFCE7', fg: '#15803D', path: 'M4 4h16v16H4zM4 9h16M4 14h16M9 4v16M15 4v16' },
+  image: { bg: '#FCE7F3', fg: '#BE185D', path: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M9 9a1.5 1.5 0 1 0 0-.01' },
+  powerpoint: { bg: '#FFEDD5', fg: '#C2410C', path: 'M4 4h16v11H4zM12 15v3M8 21l4-3 4 3' },
+  archive: { bg: '#E2E8F0', fg: '#334155', path: 'M4 4h16v4H4zM5 8v12h14V8M10 12h4' },
+  media: { bg: '#F3E8FF', fg: '#7E22CE', path: 'M6 4l14 8-14 8z' },
+  developer: { bg: '#CCFBF1', fg: '#0F766E', path: 'M8 6l-6 6 6 6M16 6l6 6-6 6' },
+  utilities: { bg: '#FEF9C3', fg: '#A16207', path: 'M14 7a4 4 0 0 1 5.6-3.6L16 7l1 1 3.6-3.6A4 4 0 0 1 17 10l-8.2 8.2a2.1 2.1 0 0 1-3-3z' },
+};
+const style = styles[slug] ?? styles.utilities;
+---
+<span class="inline-flex shrink-0 items-center justify-center rounded-xl" style={`width:${size + 18}px;height:${size + 18}px;background:${style.bg};color:${style.fg}`} aria-hidden="true">
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={style.path} /></svg>
+</span>

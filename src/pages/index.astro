@@ -16,15 +16,29 @@ const featured = featuredToolIds
 
 <BaseLayout title="Nexusedia" description={site.description}>
   <Section class="pb-8 pt-14 text-center sm:pt-20">
-    <h1 class="mx-auto max-w-3xl text-3xl font-extrabold tracking-tight text-ink sm:text-5xl">
-      All Your Files. All Your Tools. One Place.
+    <p class="mx-auto w-fit rounded-full border border-line bg-surface px-4 py-1 text-sm font-semibold text-primary shadow-card">175 free tools. No signup. No daily limits.</p>
+    <h1 class="mx-auto mt-6 max-w-3xl text-3xl font-extrabold tracking-tight text-ink sm:text-5xl">
+      All Your Files. All Your Tools. <span class="text-primary">One Place.</span>
     </h1>
     <p class="mx-auto mt-5 max-w-2xl text-base leading-7 text-ink-secondary sm:text-lg">
-      Free online tools with real processing. Every tool is marked Available only when it really works.
+      Convert, compress, merge, extract and create files right in your browser.
+      Your files never leave your device, and every tool really works.
     </p>
     <div class="mx-auto mt-8 max-w-2xl text-left">
       <SearchBox />
     </div>
+    <div class="mt-5 flex flex-wrap items-center justify-center gap-2 text-sm">
+      <span class="font-semibold text-ink-secondary">Popular:</span>
+      {featured.slice(0, 5).map((tool) => (
+        <a href={`/tools/${tool.id}/`} class="rounded-full border border-line bg-surface px-3 py-1 font-medium text-ink shadow-card transition hover:border-primary/50 hover:text-primary">{tool.name}</a>
+      ))}
+    </div>
+    <dl class="mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-4 sm:grid-cols-4">
+      <div class="rounded-card border border-line bg-surface p-4 shadow-card"><dt class="text-2xl font-extrabold text-primary">175</dt><dd class="text-sm text-ink-secondary">Free tools</dd></div>
+      <div class="rounded-card border border-line bg-surface p-4 shadow-card"><dt class="text-2xl font-extrabold text-primary">11</dt><dd class="text-sm text-ink-secondary">Categories</dd></div>
+      <div class="rounded-card border border-line bg-surface p-4 shadow-card"><dt class="text-2xl font-extrabold text-primary">0</dt><dd class="text-sm text-ink-secondary">Daily limits</dd></div>
+      <div class="rounded-card border border-line bg-surface p-4 shadow-card"><dt class="text-2xl font-extrabold text-primary">100%</dt><dd class="text-sm text-ink-secondary">In your browser</dd></div>
+    </dl>
   </Section>
 
   <Section ariaLabelledby="featured-heading">

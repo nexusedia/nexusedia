@@ -1,5 +1,6 @@
 ---
 import type { Category } from '../registry/categories';
+import CategoryIcon from './CategoryIcon.astro';
 
 interface Props {
   category: Category;
@@ -12,6 +13,7 @@ const { category } = Astro.props;
   href={`/category/${category.slug}/`}
   class="group flex h-full flex-col gap-2 rounded-card border border-line bg-surface p-5 shadow-card transition hover:-translate-y-0.5 hover:border-primary/50"
 >
+  <CategoryIcon slug={category.slug} size={26} />
   <h3 class="text-base font-bold text-ink group-hover:text-primary">{category.name}</h3>
   <p class="flex-1 text-sm leading-6 text-ink-secondary">{category.description}</p>
   <p class="text-sm font-semibold text-primary">{category.toolCount} tools</p>

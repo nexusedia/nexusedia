@@ -15,6 +15,15 @@ const related = tool.relatedToolIds
   .map((id) => tools.find((item) => item.id === id))
   .filter((item) => item !== undefined);
 const planned = tool.status !== 'available';
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: tool.name,
+  description: tool.shortDescription,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
 ---
 
 <BaseLayout title={tool.name} description={tool.shortDescription} noindex={planned}>
@@ -31,6 +40,7 @@ const planned = tool.status !== 'available';
     <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{tool.name}</h1>
     <p class="mt-4 max-w-3xl text-base leading-7 text-ink-secondary">{tool.longDescription}</p>
 
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     <div class="mt-10">
       {planned ? (
         <div class="rounded-panel border border-line bg-surface p-6 shadow-card">
@@ -52,6 +62,29 @@ const planned = tool.status !== 'available';
           <li><strong class="text-ink">2. Choose your options.</strong><br />Set the options shown for this tool, then press the action button. Processing happens in your browser.</li>
           <li><strong class="text-ink">3. Download your result.</strong><br />When the result is ready, use the download button to save it. Your original file stays unchanged.</li>
         </ol>
+      </div>
+    )}
+
+    {!planned && (
+      <div class="mt-8 grid gap-6 lg:grid-cols-2">
+        <div class="rounded-panel border border-line bg-surface p-5 shadow-card">
+          <h2 class="text-base font-bold text-ink">Frequently asked questions</h2>
+          <div class="mt-3 grid gap-4 text-sm leading-6 text-ink-secondary">
+            <p><strong class="text-ink">Is {tool.name} free?</strong><br />Yes. There is no daily limit, no signup and no watermark.</p>
+            <p><strong class="text-ink">Are my files uploaded?</strong><br />No. Processing happens in your browser on your own device, so your files stay private and your original stays unchanged.</p>
+            <p><strong class="text-ink">Does it work on mobile?</strong><br />Yes. Nexusedia works on mobile, tablet, laptop and desktop browsers.</p>
+          </div>
+        </div>
+        <div class="rounded-panel border border-line bg-surface p-5 shadow-card">
+          <h2 class="text-base font-bold text-ink">Share and save this tool</h2>
+          <p class="mt-3 text-sm leading-6 text-ink-secondary">Send this tool to someone who needs it, save it to your favorites on this device, or tell us if something is not working.</p>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <button id="share-tool" type="button" class="inline-flex min-h-11 items-center rounded-button bg-primary px-4 text-sm font-semibold text-white">Share tool</button>
+            <button id="favorite-tool" type="button" class="inline-flex min-h-11 items-center rounded-button border border-line bg-surface px-4 text-sm font-semibold text-ink">Save to favorites</button>
+            <a href="/contact/" class="inline-flex min-h-11 items-center rounded-button border border-line bg-surface px-4 text-sm font-semibold text-ink">Report a problem</a>
+          </div>
+          <p id="share-status" class="mt-3 text-sm text-ink-secondary" role="status" aria-live="polite"></p>
+        </div>
       </div>
     )}
 
@@ -102,5 +135,41 @@ const planned = tool.status !== 'available';
       input.files = transfer.files;
       input.dispatchEvent(new Event('change', { bubbles: true }));
     });
+  });
+</script>
+
+<script define:vars={{ toolId: tool.id, toolName: tool.name }}>
+  const shareButton = document.getElementById('share-tool');
+  const favoriteButton = document.getElementById('favorite-tool');
+  const shareStatus = document.getElementById('share-status');
+  shareButton?.addEventListener('click', async () => {
+    const shareData = { title: `${toolName} | Nexusedia`, text: `Free ${toolName} on Nexusedia`, url: window.location.href };
+    try {
+      if (navigator.share) await navigator.share(shareData);
+      else {
+        await navigator.clipboard.writeText(window.location.href);
+        if (shareStatus) shareStatus.textContent = 'Link copied. You can paste it anywhere.';
+      }
+    } catch {
+      // The user closed the share sheet; nothing else to do.
+    }
+  });
+  const favoriteKey = 'nexusedia-favorite-tools';
+  const readFavorites = () => {
+    try {
+      const value = JSON.parse(localStorage.getItem(favoriteKey) ?? '[]');
+      return Array.isArray(value) ? value : [];
+    } catch { return []; }
+  };
+  const paintFavorite = () => {
+    if (favoriteButton) favoriteButton.textContent = readFavorites().includes(toolId) ? 'Saved to favorites' : 'Save to favorites';
+  };
+  paintFavorite();
+  favoriteButton?.addEventListener('click', () => {
+    const favorites = readFavorites();
+    const next = favorites.includes(toolId) ? favorites.filter((id) => id !== toolId) : [toolId, ...favorites].slice(0, 24);
+    try { localStorage.setItem(favoriteKey, JSON.stringify(next)); } catch { /* storage blocked */ }
+    paintFavorite();
+    if (shareStatus) shareStatus.textContent = next.includes(toolId) ? 'Saved. Find it on the homepage favorites section.' : 'Removed from favorites.';
   });
 </script>

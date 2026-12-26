@@ -190,11 +190,57 @@ utilities unit-converter B
   return { category, slug, runType };
 });
 
-const ACRONYMS = { pdf: 'PDF', docx: 'DOCX', doc: 'DOC', ocr: 'OCR', json: 'JSON', csv: 'CSV', html: 'HTML', xml: 'XML', css: 'CSS', sql: 'SQL', url: 'URL', jpg: 'JPG', png: 'PNG', svg: 'SVG', ico: 'ICO', qr: 'QR', uuid: 'UUID', ppt: 'PPT', pptx: 'PPTX', rtf: 'RTF', odt: 'ODT', txt: 'TXT', mp3: 'MP3', mp4: 'MP4', wav: 'WAV', webp: 'WebP', base64: 'Base64', '7z': '7Z' };
+const ACRONYMS = { pdf: 'PDF', docx: 'DOCX', doc: 'DOC', ocr: 'OCR', json: 'JSON', csv: 'CSV', html: 'HTML', xml: 'XML', css: 'CSS', sql: 'SQL', url: 'URL', jpg: 'JPG', png: 'PNG', svg: 'SVG', ico: 'ICO', qr: 'QR', uuid: 'UUID', ppt: 'PPT', pptx: 'PPTX', rtf: 'RTF', odt: 'ODT', txt: 'TXT', mp3: 'MP3', mp4: 'MP4', wav: 'WAV', webp: 'WebP', base64: 'Base64', '7z': '7z', zip: 'ZIP' };
 const CATEGORY_LABEL = { text: 'text', pdf: 'PDF', ocr: 'OCR', document: 'document', spreadsheet: 'spreadsheet', image: 'image', powerpoint: 'PowerPoint', archive: 'archive', media: 'media', developer: 'developer', utilities: 'utility' };
 
 function displayName(slug) {
-  return slug.split('-').map((w) => ACRONYMS[w] ?? (w[0].toUpperCase() + w.slice(1))).join(' ');
+  return slug.split('-').map((w, i) => {
+    if (i > 0 && (w === 'to' || w === 'and')) return w;
+    return ACRONYMS[w] ?? (w[0].toUpperCase() + w.slice(1));
+  }).join(' ');
+}
+function descriptions(name, slug, label, inputTypes, outputTypes) {
+  const pretty = (t) => ACRONYMS[t] ?? t;
+  const input = inputTypes.map(pretty).join(' and ');
+  const output = outputTypes.map(pretty).join(' and ');
+  let action;
+  if (slug.includes('-to-')) {
+    const [from, to] = name.split(' to ');
+    action = `Convert ${from} to ${to} online free`;
+  } else if (slug.endsWith('counter')) {
+    action = `Count ${name.replace(/ Counter$/, '').toLowerCase()} instantly`;
+  } else if (slug.endsWith('generator')) {
+    action = `Generate ${name.replace(/ Generator$/, '').toLowerCase()} online free`;
+  } else if (slug.endsWith('viewer') || slug.endsWith('reader')) {
+    action = `Open and view ${label} files online`;
+  } else if (slug.endsWith('extractor')) {
+    action = `Extract ${name.replace(/ Extractor$/, '')} files online`;
+  } else if (slug.endsWith('merger')) {
+    action = `Merge ${label} files into one`;
+  } else if (slug.endsWith('splitter')) {
+    action = `Split ${label} files into parts`;
+  } else if (slug.endsWith('compressor')) {
+    action = `Compress ${label} files to a smaller size`;
+  } else if (slug.endsWith('converter')) {
+    action = `Convert ${label} files online free`;
+  } else if (slug.endsWith('formatter')) {
+    action = `Format ${name.replace(/ Formatter$/, '')} neatly online`;
+  } else if (slug.endsWith('minifier')) {
+    action = `Minify ${name.replace(/ Minifier$/, '')} online free`;
+  } else if (slug.endsWith('validator')) {
+    action = `Validate ${name.replace(/ Validator$/, '')} online free`;
+  } else if (slug.endsWith('checker')) {
+    action = `Check ${name.replace(/ Checker$/, '').toLowerCase()} online free`;
+  } else if (slug.endsWith('editor')) {
+    action = `Edit ${label} details online free`;
+  } else if (slug.endsWith('maker')) {
+    action = `Create ${name.replace(/ Maker$/, '').toLowerCase()} online free`;
+  } else {
+    action = `Use the ${name} online free`;
+  }
+  const shortDescription = `${action} in your browser. No signup, no watermark, and your ${input} stays on your device.`;
+  const longDescription = `${action} with the ${name} on Nexusedia. Add your ${input}, choose the options shown, and download or copy the ${output} result. Processing happens in your browser, so your files are not uploaded to a server and the original stays unchanged.`;
+  return { shortDescription, longDescription };
 }
 function camel(slug) {
   if (slug === '7z-extractor') return 'sevenZExtractor';
@@ -401,6 +447,7 @@ for (const [index, { category, slug, runType }] of CATALOG.entries()) {
     'pptx-to-ppt',
   ]);
   const status = AVAILABLE.has(slug) ? 'available' : 'planned';
+  const { shortDescription, longDescription } = descriptions(name, slug, label, inputTypes, outputTypes);
   const keywords = [...new Set([...slug.split('-'), label.toLowerCase(), 'online', 'free'])];
   const content = `import type { ToolDefinition } from '../../types';
 
@@ -409,9 +456,8 @@ export const ${camel(slug)}: ToolDefinition = {
   id: '${slug}',
   name: '${name}',
   category: '${category}',
-  shortDescription: '${name} is a free online ${label} tool on Nexusedia.',
-  longDescription:
-    'Use the ${name} on Nexusedia for ${label} work. The ${name} is part of the Nexusedia ${label} tools collection: All Your Files. All Your Tools. One Place.',
+  shortDescription: ${JSON.stringify(shortDescription)},
+  longDescription: ${JSON.stringify(longDescription)},
   inputTypes: ${JSON.stringify(inputTypes)},
   outputTypes: ${JSON.stringify(outputTypes)},
   status: '${status}',

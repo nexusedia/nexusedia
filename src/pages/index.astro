@@ -57,6 +57,14 @@ const featured = featuredToolIds
     <script type="application/json" data-all-tools set:html={JSON.stringify(tools.map((t) => ({ id: t.id, number: t.number, name: t.name, status: t.status })))} />
   </Section>
 
+  <Section ariaLabelledby="favorites-heading">
+    <h2 id="favorites-heading" class="text-2xl font-extrabold text-ink">Your favorites</h2>
+    <div data-favorite-tools class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+    <p data-favorite-empty class="mt-4 text-sm text-ink-secondary">
+      Save any tool with the favorites button on its page and it will appear here. This list is stored only in your browser.
+    </p>
+  </Section>
+
   <Section ariaLabelledby="why-heading">
     <h2 id="why-heading" class="text-2xl font-extrabold text-ink">Why choose Nexusedia</h2>
     <div class="mt-6 grid gap-4 sm:grid-cols-3">
@@ -65,8 +73,8 @@ const featured = featuredToolIds
         <p class="mt-2 text-sm leading-6 text-ink-secondary">No fake progress, fake results, or fake downloads. Every tool does real work.</p>
       </div>
       <div class="rounded-card border border-line bg-surface p-5 shadow-card">
-        <h3 class="font-bold text-ink">Free and open source</h3>
-        <p class="mt-2 text-sm leading-6 text-ink-secondary">Built with free, license-checked open-source libraries. No paid APIs and no API keys.</p>
+        <h3 class="font-bold text-ink">No daily limits</h3>
+        <p class="mt-2 text-sm leading-6 text-ink-secondary">175 free tools with no daily task limit, no signup and no watermark. Use them as often as you need.</p>
       </div>
       <div class="rounded-card border border-line bg-surface p-5 shadow-card">
         <h3 class="font-bold text-ink">Fast on every device</h3>
@@ -115,4 +123,27 @@ const featured = featuredToolIds
     renderRecent();
   });
   renderRecent();
+
+  const favoriteContainer = document.querySelector('[data-favorite-tools]');
+  const favoriteEmpty = document.querySelector('[data-favorite-empty]');
+  function renderFavorites() {
+    if (!favoriteContainer || !favoriteEmpty) return;
+    let ids: string[] = [];
+    try {
+      const value = JSON.parse(localStorage.getItem('nexusedia-favorite-tools') ?? '[]');
+      ids = Array.isArray(value) ? value.filter((v) => typeof v === 'string') : [];
+    } catch { ids = []; }
+    const favorites = ids.map((id) => allTools.find((tool) => tool.id === id)).filter(Boolean);
+    favoriteContainer.innerHTML = '';
+    favorites.forEach((tool) => {
+      if (!tool) return;
+      const link = document.createElement('a');
+      link.href = `/tools/${tool.id}/`;
+      link.className = 'rounded-card border border-line bg-surface p-5 font-bold text-ink shadow-card hover:text-primary';
+      link.textContent = `#${tool.number} ${tool.name}`;
+      favoriteContainer.appendChild(link);
+    });
+    (favoriteEmpty as HTMLElement).hidden = favorites.length > 0;
+  }
+  renderFavorites();
 </script>

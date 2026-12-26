@@ -4,6 +4,7 @@ import Section from '../components/Section.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import Badge from '../components/Badge.astro';
 import ToolCard from '../components/ToolCard.astro';
+import ToolIcon from '../components/ToolIcon.astro';
 import { getCategory } from '../registry/categories';
 import { tools } from '../registry/index';
 import type { ToolDefinition } from '../registry/types';
@@ -33,11 +34,16 @@ const structuredData = {
       { label: category?.name ?? tool.category, href: `/category/${tool.category}/` },
       { label: tool.name },
     ]} />
-    <div class="mt-4 flex flex-wrap items-center gap-3">
-      <span class="font-mono text-sm font-semibold text-ink-muted">Tool #{tool.number}</span>
-      <Badge status={tool.status} />
+    <div class="mt-4 flex flex-wrap items-center gap-4">
+      <ToolIcon slug={tool.id} name={tool.name} category={tool.category} number={tool.number} size={72} />
+      <div>
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="font-mono text-sm font-semibold text-ink-muted">Tool #{tool.number}</span>
+          <Badge status={tool.status} />
+        </div>
+        <h1 class="mt-1 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{tool.name}</h1>
+      </div>
     </div>
-    <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{tool.name}</h1>
     <p class="mt-4 max-w-3xl text-base leading-7 text-ink-secondary">{tool.longDescription}</p>
 
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
